@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make a Reservation | Bonjour Beirut</title>
+
+  <link rel="stylesheet" href="assets/css/customer.css">
+  <link rel="stylesheet" href="assets/css/reservation.css">
+  <script type="module" src="assets/js/reservation.js"></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="reservation-nav">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">♜</span>
+        <span>Bonjour Beirut</span>
+      </a>
+
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="reservation.html" class="active">Reservation</a>
+        <a href="account.html">My Account</a>
+        <a href="login.html" class="login-link">Login</a>
+        <a href="register.html" class="register-link">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="reservation-page">
+
+    <!-- PAGE TITLE -->
+    <h1>Make a Reservation</h1>
+
+    <!-- PROGRESS STEPS -->
+    <div class="reservation-steps">
+      <div class="step active">
+        <span>1</span>
+        <p>Guest Information</p>
+      </div>
+
+      <div class="step">
+        <span>2</span>
+        <p>Stay Summary</p>
+      </div>
+
+      <div class="step">
+        <span>3</span>
+        <p>Confirmation</p>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="reservation-layout">
+
+      <!-- LEFT FORM PANEL -->
+      <section class="reservation-form-panel">
+
+        <h2>Guest Information</h2>
+
+        <div class="form-grid">
+
+          <div class="form-field">
+            <label for="full-name">Full Name *</label>
+            <input type="text" id="full-name"
+              placeholder="Enter your full name">
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email"
+              placeholder="Enter your email">
+          </div>
+
+          <div class="form-field">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone"
+              placeholder="+961 | Enter your phone number">
+          </div>
+
+        </div>
+
+        <div class="form-divider"></div>
+
+        <h2>Stay Details</h2>
+
+        <div class="form-grid">
+
+          <div class="form-field">
+            <label for="reservation-checkin">Check-in *</label>
+            <input type="date" id="reservation-checkin">
+          </div>
+
+          <div class="form-field">
+            <label for="reservation-checkout">Check-out *</label>
+            <input type="date" id="reservation-checkout">
+          </div>
+
+          <div class="form-field">
+            <label for="reservation-guests">Guests *</label>
+            <select id="reservation-guests">
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="reservation-room">Room Type *</label>
+            <select id="reservation-room">
+              <option value="deluxe">Deluxe Room</option>
+              <option value="classic">Classic Room</option>
+              <option value="family">Family Suite</option>
+              <option value="suite">Signature Suite</option>
+            </select>
+          </div>
+
+          <div class="form-field full-width">
+            <label for="special-requests">
+              Special Requests (Optional)
+            </label>
+            <input type="text" id="special-requests"
+              placeholder="e.g. late check-in, extra pillows, etc.">
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="next-button">
+            Next: Review Stay →
+          </button>
+        </div>
+
+      </section>
+
+      <!-- RIGHT STAY SUMMARY -->
+      <aside class="stay-summary">
+
+        <h2>Your Stay</h2>
+
+        <div class="summary-room">
+          <img src="assets/images/room0.jpg" alt="Deluxe Room">
+
+          <div>
+            <h3>Deluxe Room</h3>
+           <p>
+  <span id="summary-guests">2 Guests</span> ·
+  <span id="summary-beds">2 Beds</span>
+</p>
+          </div>
+        </div>
+
+        <div class="summary-row">
+          <span>Check-in</span>
+          <strong id="summary-checkin">—</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Check-out</span>
+          <strong id="summary-checkout">—</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Nights</span>
+          <strong id="summary-nights">0 Nights</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Rate</span>
+          <strong>$120 / night</strong>
+        </div>
+
+        <div class="summary-total">
+          <strong>Total</strong>
+          <strong>$360</strong>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+</body>
+</html>

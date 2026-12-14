@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bonjour Beirut | Boutique Hotel</title>
+
+    <link rel="stylesheet" href="assets/css/customer.css">
+    <script type="module" src="assets/js/home.js"></script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="index.html" class="logo">
+                <img src="assets/logo/logo-light.svg"
+                     alt="Bonjour Beirut">
+            </a>
+
+            <nav class="nav-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#rooms">Rooms</a>
+                <a href="#services">Services</a>
+                <a href="account.html">My Account</a>
+            </nav>
+
+            <div class="nav-buttons">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="register.html" class="register-btn">Register</a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <main>
+
+    <section class="hero" id="home">
+
+        <div class="container hero-content">
+
+            <div class="hero-text">
+
+                <p class="eyebrow">
+                    BOUTIQUE HOSPITALITY · BEIRUT, LEBANON
+                </p>
+
+                <h1>Bonjour Beirut</h1>
+
+                <h2>
+                    A boutique hotel in the
+                    heart of Beirut.
+                </h2>
+
+                <p>
+                    Heritage, comfort and genuine Lebanese hospitality.
+                    Discover a place where the city's timeless charm
+                    feels like home.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#rooms" class="primary-btn">
+                        Explore our rooms →
+                    </a>
+
+                    <a href="#services" class="secondary-btn">
+                        Discover our services
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- AVAILABILITY SEARCH -->
+    
+<form class="availability container" id="availability-form">
+        <div class="field">
+
+          <label for="check-in">Check-in</label>
+            <input type="date" id="check-in">
+        </div>
+
+        <div class="field">
+            <label for="check-out">Check-out</label>
+            <input type="date" id="check-out">
+        </div>
+
+
+        <div class="field">
+        <label for="search-guests">Guests</label>
+            <select id="search-guests">
+                <option value="1">1 guest</option>
+                <option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+            </select>
+        </div>
+
+      <button class="primary-btn" type="submit">
+    Check availability
+</button>
+<p id="availability-error" role="alert"></p>
+
+    
+</form>
+
+    <!-- ROOMS SECTION -->
+    <section class="rooms-section" id="rooms">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <p class="eyebrow">YOUR HOME IN THE CITY</p>
+                <h2>Find your perfect room</h2>
+                <p>
+                    From quiet escapes to family stays,
+                    find a space that feels right for you.
+                </p>
+            </div>
+
+            
+<!-- FILTERS -->
+<div class="filters">
+
+    <div class="field">
+        <label for="room-type">Room type</label>
+        <select id="room-type">
+            <option value="">All room types</option>
+            <option value="classic">Classic</option>
+            <option value="deluxe">Deluxe</option>
+            <option value="family">Family</option>
+            <option value="suite">Suite</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="max-price">
+            Maximum price: $<span id="price-value">300</span>
+        </label>
+
+        <input type="range"
+               id="max-price"
+               min="80"
+               max="300"
+               value="300">
+
+        <div class="price-range">
+            <span>$80</span>
+            <span>$300</span>
+        </div>
+    </div>
+
+    <div class="field">
+        <label for="capacity">Guest capacity</label>
+        <select id="capacity">
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+        </select>
+    </div>
+
+    <button class="secondary-btn"
+            id="clear-filters"
+            type="button">
+        Clear filters
+    </button>
+
+</div>
+
+<div class="rooms-info">
+    <strong id="result-count">Loading rooms...</strong>
+    <span>Prices in USD · Pay at the hotel</span>
+</div>
+
+<div class="room-grid" id="room-grid">
+    <!-- JavaScript will display rooms here -->
+</div>
+
+<p id="no-results" hidden>
+    No rooms match your selected filters.
+    Try changing your search.
+</p>
+
+        
+
+        
+
+    </section>
+
+
+<dialog id="room-dialog" class="room-dialog">
+  <button type="button" class="dialog-close" id="close-room-dialog">
+    &times;
+  </button>
+
+  <img id="dialog-room-image" src="" alt="Room image">
+
+  <div class="dialog-content">
+    <h2 id="dialog-room-name"></h2>
+    <p id="dialog-room-description"></p>
+    <p id="dialog-room-capacity"></p>
+    <strong id="dialog-room-price"></strong>
+  </div>
+</dialog>
+
+    <!-- SERVICES -->
+    <section class="services-section" id="services">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <p class="eyebrow">A LITTLE MORE THAN A STAY</p>
+                <h2>Our services & amenities</h2>
+                <p>
+                    Thoughtful details and a familiar warmth,
+                    from arrival to departure.
+                </p>
+            </div>
+
+            <div class="services-grid">
+
+                <div class="service-card">
+                    <span>◉</span>
+                    <div>
+                        <h3>Complimentary Wi-Fi</h3>
+                        <p>Stay connected throughout your visit.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <span>▤</span>
+                    <div>
+                        <h3>Premium bedding</h3>
+                        <p>Rest in thoughtfully prepared rooms.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <span>♧</span>
+                    <div>
+                        <h3>Private bathroom</h3>
+                        <p>A comfortable space of your own.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <span>❄</span>
+                    <div>
+                        <h3>Air conditioning</h3>
+                        <p>Enjoy a pleasant stay in every season.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <span>♨</span>
+                    <div>
+                        <h3>Lebanese dining</h3>
+                        <p>A taste of local hospitality.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <span>♙</span>
+                    <div>
+                        <h3>Guest assistance</h3>
+                        <p>A warm welcome and helpful service.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT BEIRUT -->
+    <section class="about-section container">
+
+        <img src="assets/images/login.jpg"
+             alt="Traditional Beirut architecture">
+
+        <div class="about-text">
+            <p class="eyebrow">INSPIRED BY THE SPIRIT OF BEIRUT</p>
+
+            <h2>Where heritage meets everyday comfort.</h2>
+
+            <p>
+                Golden stone, traditional arches, Mediterranean
+                light and the colors of the city inspire every
+                detail at Bonjour Beirut. A welcoming retreat
+                for discovering the city and making yourself at home.
+            </p>
+
+            <p class="signature">
+                A Lebanese stay, with a Beirut soul.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="cta container">
+
+        <div>
+            <h2>Your next Beirut stay starts here.</h2>
+            <p>
+                Choose your dates, find your room and reserve directly.
+                No online payment required.
+            </p>
+        </div>
+
+        <a href="reservation.html" class="register-btn">
+            Find your room →
+        </a>
+
+    </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+            <div>
+                <img src="assets/logo/logo-light.svg"
+                     alt="Bonjour Beirut" class="footer-logo">
+
+                <p>
+                    Warm Lebanese hospitality, timeless spaces
+                    and a little piece of Beirut to call your own.
+                </p>
+            </div>
+
+            <div>
+                <h4>DISCOVER</h4>
+                <a href="#home">Home</a>
+                <a href="#rooms">Our rooms</a>
+                <a href="#services">Our services</a>
+            </div>
+
+            <div>
+                <h4>YOUR STAY</h4>
+                <a href="account.html">My account & bookings</a>
+                <a href="login.html">Sign in</a>
+                <a href="register.html">Create an account</a>
+                <span>⌖ Beirut, Lebanon</span>
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+            <span>© 2026 Bonjour Beirut · Hotel & Reservation System</span>
+            <span>Lebanese hospitality, always.</span>
+        </div>
+
+    </footer>
+
+</body>
+</html>

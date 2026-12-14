@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\RoomController;
 
 Route::get('/health', [
     HealthController::class,
@@ -38,8 +39,21 @@ Route::prefix('auth')->group(function () {
     ->middleware(['auth:sanctum', 'role:admin'])
     ->group(function () {
 
-        // Future administrator endpoints
+       Route::prefix('admin')
+    ->middleware(['auth:sanctum', 'role:admin'])
+    ->group(function () {
 
+        Route::get('/rooms', [
+            RoomController::class,
+            'adminIndex'
+        ]);
+
+        Route::get('/rooms/{id}', [
+            RoomController::class,
+            'adminShow'
+        ])->whereNumber('id');
+
+    });
     });
 
 
@@ -50,5 +64,15 @@ Route::prefix('customer')
         // Future customer endpoints
 
     });
+
+    Route::get('/rooms', [
+    RoomController::class,
+    'index'
+]);
+
+Route::get('/rooms/{id}', [
+    RoomController::class,
+    'show'
+])->whereNumber('id');
 
 });

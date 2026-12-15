@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\AdminBookingController;
 
 
 // Health Check
@@ -39,7 +40,7 @@ Route::prefix('auth')->group(function () {
         ]);
 
 
-        // Customer Email Verification
+        // Account Email Verification
 
         Route::middleware('role:customer')->group(function () {
 
@@ -97,6 +98,22 @@ Route::prefix('admin')
             RoomController::class, 'update'
         ])->whereNumber('room');
 
+
+        // Reservation Management
+
+        Route::get('/bookings', [
+            AdminBookingController::class, 'index'
+        ]);
+
+        Route::get('/bookings/{id}', [
+            AdminBookingController::class, 'show'
+        ])->whereNumber('id');
+
+        Route::patch('/bookings/{id}/status', [
+            AdminBookingController::class, 'updateStatus'
+        ])->whereNumber('id')
+          ->middleware('throttle:30,1,admin-booking-status');
+
     });
 
 
@@ -106,11 +123,23 @@ Route::prefix('customer')
     ->middleware(['auth:sanctum', 'role:customer'])
     ->group(function () {
 
-        // Customer Profile Routes
-        // Will be implemented later.
+        // Customer Reservation Management
+
+        Route::get('/bookings', [
+            BookingController::class, 'index'
+        ]);
+
+        Route::get('/bookings/{id}', [
+            BookingController::class, 'show'
+        ])->whereNumber('id');
+
+        Route::patch('/bookings/{id}/cancel', [
+            BookingController::class, 'cancel'
+        ])->whereNumber('id')
+          ->middleware('throttle:10,1,cancel-booking');
 
 
-        // Reservation Routes
+        // Operations Requiring Verified Email
 
         Route::middleware('email.verified')
             ->group(function () {
@@ -119,12 +148,10 @@ Route::prefix('customer')
                     BookingController::class, 'store'
                 ])->middleware('throttle:5,1,create-booking');
 
-
                 Route::post('/bookings/{id}/verify', [
                     BookingController::class, 'verify'
                 ])->whereNumber('id')
                   ->middleware('throttle:10,1,verify-booking');
-
 
                 Route::post('/bookings/{id}/resend-code', [
                     BookingController::class, 'resend'

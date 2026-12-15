@@ -11,6 +11,7 @@ class BookingResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+
             'id' => $this->id,
 
             'booking_reference' => $this->booking_reference,
@@ -42,30 +43,88 @@ class BookingResource extends JsonResource
                 ? $this->status->value
                 : $this->status,
 
-            'verified_at' => $this->verified_at
-                ?->toIso8601String(),
+            'verified_at' =>
+                $this->verified_at?->toIso8601String(),
 
-            'approved_at' => $this->approved_at
-                ?->toIso8601String(),
+            'approved_at' =>
+                $this->approved_at?->toIso8601String(),
 
-            'cancelled_at' => $this->cancelled_at
-                ?->toIso8601String(),
+            'cancelled_at' =>
+                $this->cancelled_at?->toIso8601String(),
 
-            'completed_at' => $this->completed_at
-                ?->toIso8601String(),
+            'completed_at' =>
+                $this->completed_at?->toIso8601String(),
 
-            'created_at' => $this->created_at
-                ?->toIso8601String(),
+            'created_at' =>
+                $this->created_at?->toIso8601String(),
 
-            'updated_at' => $this->updated_at
-                ?->toIso8601String(),
+            'updated_at' =>
+                $this->updated_at?->toIso8601String(),
 
-            'room' => $this->whenLoaded('room', function () use ($request) {
 
-                return (new RoomResource($this->room))
-                    ->resolve($request);
+            // Room Information
 
-            })
+            'room' => $this->whenLoaded(
+                'room',
+                function () use ($request) {
+
+                    return (new RoomResource($this->room))
+                        ->resolve($request);
+                }
+            ),
+
+
+            // Customer Account Information
+
+            'customer' => $this->whenLoaded(
+                'user',
+                function ($user) {
+
+                    return [
+
+                        'id' => $user->id,
+
+                        'full_name' => $user->full_name,
+
+                        'email' => $user->email,
+
+                        'phone' => $user->phone,
+
+                        'email_verified_at' =>
+                            $user->email_verified_at?->toIso8601String()
+
+                    ];
+                }
+            ),
+
+
+            // Payment Information
+
+            'payment' => $this->whenLoaded(
+                'payment',
+                function ($payment) {
+
+                    return [
+
+                        'id' => $payment->id,
+
+                        'booking_id' => $payment->booking_id,
+
+                        'amount' => (string) $payment->amount,
+
+                        'payment_method' => $payment->payment_method,
+
+                        'status' => $payment->status,
+
+                        'paid_at' =>
+                            $payment->paid_at?->toIso8601String(),
+
+                        'recorded_by' => $payment->recorded_by
+
+                    ];
+                }
+            )
+
         ];
     }
 }

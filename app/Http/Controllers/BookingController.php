@@ -32,10 +32,7 @@ class BookingController extends Controller
         );
 
         $emailSent = $this->verificationService
-            ->sendCode(
-                $user,
-                $booking->id
-            );
+            ->sendCode($user, $booking->id);
 
         $booking->load('room');
 
@@ -90,10 +87,7 @@ class BookingController extends Controller
     ): JsonResponse
     {
         $sent = $this->verificationService
-            ->sendCode(
-                $request->user(),
-                $id
-            );
+            ->sendCode($request->user(), $id);
 
         if (!$sent) {
 
@@ -116,6 +110,64 @@ class BookingController extends Controller
 
             'resend_after' =>
                 VerificationService::RESEND_COOLDOWN_SECONDS
+
+        ], 200);
+    }
+
+    public function index(
+        Request $request
+    ): JsonResponse
+    {
+        $bookings = $this->bookingService
+            ->getCustomerBookings(
+                $request->user()
+            );
+
+        return response()->json([
+            'bookings' => BookingResource::collection(
+                $bookings
+            )->resolve($request),
+
+            'count' => $bookings->count()
+
+        ], 200);
+    }
+
+    public function show(
+        Request $request,
+        int $id
+    ): JsonResponse
+    {
+        $booking = $this->bookingService
+            ->getCustomerBooking(
+                $request->user(),
+                $id
+            );
+
+        return response()->json([
+            'booking' => (new BookingResource($booking))
+                ->resolve($request)
+
+        ], 200);
+    }
+
+    public function cancel(
+        Request $request,
+        int $id
+    ): JsonResponse
+    {
+        $booking = $this->bookingService
+            ->cancelCustomerBooking(
+                $request->user(),
+                $id
+            );
+
+        return response()->json([
+            'message' =>
+                'Reservation cancelled successfully.',
+
+            'booking' => (new BookingResource($booking))
+                ->resolve($request)
 
         ], 200);
     }

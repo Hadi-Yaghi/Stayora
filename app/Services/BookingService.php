@@ -8,6 +8,8 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use DateTimeImmutable;
+use Illuminate\Database\Eloquent\Collection;
+use App\Models\VerificationCode;
 
 class BookingService
 {
@@ -155,4 +157,102 @@ class BookingService
             bin2hex(random_bytes(8))
         );
     }
+    public function getCustomerBookings(User $user): Collection
+{
+    return Booking::query()
+        ->where('user_id', $user->id)
+        ->with('room')
+        ->orderByDesc('created_at')
+        ->get();
+}
+public function getCustomerBooking(
+    User $user,
+    int $id
+): Booking
+{
+    return Booking::query()
+        ->where('user_id', $user->id)
+        ->with('room')
+        ->findOrFail($id);
+}
+public function cancelCustomerBooking(
+    User $user,
+    int $id
+): Booking
+{
+    $existingBooking = Booking::query()
+        ->where('user_id', $user->id)
+        ->findOrFail($id);
+
+    return DB::transaction(function () use (
+        $user,
+        $id,
+        $existingBooking
+    ) {
+
+        Room::query()
+            ->lockForUpdate()
+            ->findOrFail($existingBooking->room_id);
+
+        $booking = Booking::query()
+            ->where('user_id', $user->id)
+            ->where('room_id', $existingBooking->room_id)
+            ->lockForUpdate()
+            ->findOrFail($id);
+
+        $allowedStatuses = [
+            'pending_verification',
+            'pending',
+            'confirmed'
+        ];
+
+        if (!in_array(
+            $booking->status,
+            $allowedStatuses,
+            true
+        )) {
+            abort(
+                409,
+                'This reservation cannot be cancelled.'
+            );
+        }
+
+        if (
+            $booking->check_in->toDateString()
+            <= now()->toDateString()
+        ) {
+            abort(
+                409,
+                'Reservations cannot be cancelled on or after the check-in date.'
+            );
+        }
+
+        if ($booking->payment()
+            ->where('status', 'paid')
+            ->exists()) {
+
+            abort(
+                409,
+                'Please contact the hotel to cancel a paid reservation.'
+            );
+        }
+
+        $booking->status = 'cancelled';
+
+        $booking->cancelled_at = now();
+
+        $booking->save();
+
+        VerificationCode::query()
+            ->where('booking_id', $booking->id)
+            ->where('purpose', 'booking_verification')
+            ->whereNull('used_at')
+            ->update([
+                'used_at' => now()
+            ]);
+
+        return $booking->load('room');
+
+    }, 3);
+}
 }

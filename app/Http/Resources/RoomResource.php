@@ -35,6 +35,10 @@ class RoomResource extends JsonResource
 
             'image_path' => $this->image_path,
 
+            'image_url' => $this->image_path
+                ? '/' . ltrim($this->image_path, '/')
+                : null,
+
             'is_active' =>
                 (bool) $this->is_active
         ];

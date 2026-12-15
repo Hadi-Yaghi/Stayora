@@ -4,14 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\AdminPaymentFilterRequest;
 use App\Http\Resources\PaymentResource;
+use App\Models\Payment;
 use App\Services\PaymentService;
+use App\Services\BookingNotificationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Throwable;
 
 class PaymentController extends Controller
 {
     public function __construct(
-        private PaymentService $paymentService
+        private PaymentService $paymentService,
+        private BookingNotificationService $bookingNotificationService
     )
     {
     }
@@ -77,6 +81,8 @@ class PaymentController extends Controller
                 $id
             );
 
+        $this->notifyCustomer($payment);
+
         return response()->json([
 
             'message' => 'Payment recorded successfully.',
@@ -85,5 +91,29 @@ class PaymentController extends Controller
                 ->resolve($request)
 
         ], 200);
+    }
+
+    private function notifyCustomer(Payment $payment): void
+    {
+        try {
+
+            $payment->loadMissing('booking');
+
+            if ($payment->booking === null) {
+
+                return;
+            }
+
+            $this->bookingNotificationService
+                ->sendPaymentReceipt(
+                    $payment->booking,
+                    $payment
+                );
+
+        } catch (Throwable $exception) {
+
+            report($exception);
+
+        }
     }
 }

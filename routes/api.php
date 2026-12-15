@@ -8,6 +8,7 @@ use App\Http\Controllers\RoomController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\AdminBookingController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AdminCustomerController;
 
 
 // Health Check
@@ -114,6 +115,17 @@ Route::prefix('admin')
             AdminBookingController::class, 'updateStatus'
         ])->whereNumber('id')
           ->middleware('throttle:30,1,admin-booking-status');
+
+
+        // Customer Management
+
+        Route::get('/customers', [
+            AdminCustomerController::class, 'index'
+        ]);
+
+        Route::get('/customers/{id}', [
+            AdminCustomerController::class, 'show'
+        ])->whereNumber('id');
 
     });
 

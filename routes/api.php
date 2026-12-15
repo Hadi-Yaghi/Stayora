@@ -7,6 +7,7 @@ use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\AdminBookingController;
+use App\Http\Controllers\ProfileController;
 
 
 // Health Check
@@ -122,6 +123,21 @@ Route::prefix('admin')
 Route::prefix('customer')
     ->middleware(['auth:sanctum', 'role:customer'])
     ->group(function () {
+
+        // Profile Management
+
+        Route::get('/profile', [
+            ProfileController::class, 'show'
+        ]);
+
+        Route::patch('/profile', [
+            ProfileController::class, 'update'
+        ])->middleware('throttle:10,1,update-profile');
+
+        Route::patch('/profile/password', [
+            ProfileController::class, 'changePassword'
+        ])->middleware('throttle:5,1,change-password');
+
 
         // Customer Reservation Management
 

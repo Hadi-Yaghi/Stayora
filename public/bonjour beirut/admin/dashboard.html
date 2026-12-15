@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Bonjour Beirut Admin</title>
+
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <script src="../assets/js/dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <img src="../assets/logo/logo-light.svg"
+                     alt="Bonjour Beirut">
+
+                <p>Admin Panel</p>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-link active">
+                    <span class="nav-icon">▦</span>
+                    Dashboard
+                </a>
+
+                <a href="rooms.html" class="nav-link">
+                    <span class="nav-icon">▤</span>
+                    Rooms
+                </a>
+
+                <a href="reservation-management.html" class="nav-link">
+                    <span class="nav-icon">▣</span>
+                    Reservations
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="../login.html" class="logout-link">
+                    <span>↪</span>
+                    Logout
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back, Admin.</p>
+                </div>
+
+                <div class="date-badge">
+                    <span>▣</span>
+                    Apr 14, 2025
+                </div>
+
+            </header>
+
+
+            <!-- STATISTICS CARDS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <span class="stat-icon">▤</span>
+                    <h2>24</h2>
+                    <p>Total Rooms</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon">▣</span>
+                    <h2>18</h2>
+                    <p>Active Reservations</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon">♙</span>
+                    <h2>32</h2>
+                    <p>Total Customers</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon">$</span>
+                    <h2>$4,320</h2>
+                    <p>Total Revenue</p>
+                </article>
+
+            </section>
+
+
+            <!-- DASHBOARD CONTENT -->
+            <section class="dashboard-grid">
+
+                <!-- RESERVATIONS CHART -->
+                <article class="dashboard-card chart-card">
+
+                    <h2>Reservations Overview</h2>
+
+                    <div class="chart-container"
+                         role="img"
+                         aria-label="Reservations overview: January 12, February 18, March 14, April 27, May 13, June 20.">
+
+                        <div class="chart-grid">
+
+                            <div class="chart-bars">
+
+                                <div class="bar-column">
+                                    <div class="bar" style="--bar-height: 38%;"></div>
+                                    <span>Jan</span>
+                                </div>
+
+                                <div class="bar-column">
+                                    <div class="bar" style="--bar-height: 56%;"></div>
+                                    <span>Feb</span>
+                                </div>
+
+                                <div class="bar-column">
+                                    <div class="bar" style="--bar-height: 42%;"></div>
+                                    <span>Mar</span>
+                                </div>
+
+                                <div class="bar-column">
+                                    <div class="bar" style="--bar-height: 89%;"></div>
+                                    <span>Apr</span>
+                                </div>
+
+                                <div class="bar-column">
+                                    <div class="bar" style="--bar-height: 40%;"></div>
+                                    <span>May</span>
+                                </div>
+
+                                <div class="bar-column">
+                                    <div class="bar" style="--bar-height: 62%;"></div>
+                                    <span>Jun</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- RECENT RESERVATIONS -->
+                <article class="dashboard-card reservations-card">
+
+                    <div class="card-heading">
+                        <h2>Recent Reservations</h2>
+
+                        <a href="reservation-management.html">
+                            View All
+                        </a>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="reservations-table">
+
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Customer</th>
+                                    <th>Room</th>
+                                    <th>Check-in</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>R-1042</td>
+                                    <td>Omar Rahal</td>
+                                    <td>Deluxe Room</td>
+                                    <td>Apr 14, 2025</td>
+                                    <td>
+                                        <span class="status confirmed">
+                                            Confirmed
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>R-1041</td>
+                                    <td>Rana Saab</td>
+                                    <td>Family Suite</td>
+                                    <td>Apr 15, 2025</td>
+                                    <td>
+                                        <span class="status confirmed">
+                                            Confirmed
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>R-1040</td>
+                                    <td>Karim Nader</td>
+                                    <td>Executive Suite</td>
+                                    <td>Apr 16, 2025</td>
+                                    <td>
+                                        <span class="status pending">
+                                            Pending
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>R-1039</td>
+                                    <td>Layal Fakhoury</td>
+                                    <td>Deluxe Room</td>
+                                    <td>Apr 18, 2025</td>
+                                    <td>
+                                        <span class="status confirmed">
+                                            Confirmed
+                                        </span>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

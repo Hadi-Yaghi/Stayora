@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation Management | Bonjour Beirut</title>
+
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+
+<body>
+
+<div class="admin-layout reservations-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+       <div class="sidebar-brand">
+    <img src="../assets/logo/logo-light.svg" alt="Bonjour Beirut">
+    <p>Admin Panel</p>
+</div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link">
+                Dashboard
+            </a>
+
+            <a href="rooms.html" class="sidebar-link">
+                Room Management
+            </a>
+<a href="reservation-management.html" class="nav-link active">
+    <span class="nav-icon">▣</span>
+    Reservations
+</a>
+            
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="reservations-main">
+
+        <!-- HEADER -->
+        <header class="reservations-header">
+            <div>
+                <h1>Reservation Management</h1>
+                <p>Manage reservations, customers and payments</p>
+            </div>
+
+            <div class="admin-user">
+                <span class="admin-avatar">A</span>
+                <span>Administrator</span>
+            </div>
+        </header>
+
+
+        <!-- TABS -->
+        <div class="reservation-tabs" role="tablist">
+
+            <button class="reservation-tab active"
+                    type="button"
+                    data-tab="reservations"
+                    aria-selected="true">
+                Reservations
+            </button>
+
+            <button class="reservation-tab"
+                    type="button"
+                    data-tab="customers"
+                    aria-selected="false">
+                Customers
+            </button>
+
+            <button class="reservation-tab"
+                    type="button"
+                    data-tab="payments"
+                    aria-selected="false">
+                Payments
+            </button>
+
+        </div>
+
+
+        <!-- RESERVATIONS PANEL -->
+        <section class="reservation-panel active"
+                 id="reservationsPanel">
+
+            <div class="reservation-toolbar">
+
+                <input
+                    type="search"
+                    id="bookingSearch"
+                    placeholder="Search reservations..."
+                >
+
+                <select id="roomFilter">
+                    <option value="">All Rooms</option>
+                    <option value="Deluxe Room">Deluxe Room</option>
+                    <option value="Standard Room">Standard Room</option>
+                    <option value="Suite">Suite</option>
+                </select>
+
+                <select id="bookingStatusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Cancelled">Cancelled</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+
+            </div>
+
+
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Reservation #</th>
+                            <th>Customer</th>
+                            <th>Room</th>
+                            <th>Check-in</th>
+                            <th>Check-out</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reservationsTableBody">
+
+                        <tr>
+                            <td>#BB-1001</td>
+                            <td>
+                                <strong>Sarah Johnson</strong>
+                                <small>sarah@email.com</small>
+                            </td>
+                            <td>Deluxe Room</td>
+                            <td>Dec 18, 2026</td>
+                            <td>Dec 21, 2026</td>
+                            <td>$450</td>
+                            <td>
+                                <span class="status-badge pending">
+                                    Pending
+                                </span>
+                            </td>
+                            <td>
+                                <button class="table-action"
+                                        type="button"
+                                        data-action="view">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>#BB-1002</td>
+                            <td>
+                                <strong>Michael Smith</strong>
+                                <small>michael@email.com</small>
+                            </td>
+                            <td>Suite</td>
+                            <td>Dec 20, 2026</td>
+                            <td>Dec 24, 2026</td>
+                            <td>$800</td>
+                            <td>
+                                <span class="status-badge confirmed">
+                                    Confirmed
+                                </span>
+                            </td>
+                            <td>
+                                <button class="table-action"
+                                        type="button"
+                                        data-action="view">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>#BB-1003</td>
+                            <td>
+                                <strong>Emily Davis</strong>
+                                <small>emily@email.com</small>
+                            </td>
+                            <td>Standard Room</td>
+                            <td>Dec 22, 2026</td>
+                            <td>Dec 25, 2026</td>
+                            <td>$300</td>
+                            <td>
+                                <span class="status-badge completed">
+                                    Completed
+                                </span>
+                            </td>
+                            <td>
+                                <button class="table-action"
+                                        type="button"
+                                        data-action="view">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>#BB-1004</td>
+                            <td>
+                                <strong>James Wilson</strong>
+                                <small>james@email.com</small>
+                            </td>
+                            <td>Deluxe Room</td>
+                            <td>Dec 26, 2026</td>
+                            <td>Dec 29, 2026</td>
+                            <td>$450</td>
+                            <td>
+                                <span class="status-badge cancelled">
+                                    Cancelled
+                                </span>
+                            </td>
+                            <td>
+                                <button class="table-action"
+                                        type="button"
+                                        data-action="view">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <p id="reservationsCount">
+                    Showing 1–4 of 18 reservations
+                </p>
+
+                <div class="pagination">
+                    <button type="button" disabled>Previous</button>
+                    <button type="button" class="current-page">1</button>
+                    <button type="button">2</button>
+                    <button type="button">3</button>
+                    <button type="button">Next</button>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMERS PANEL -->
+        <section class="reservation-panel"
+                 id="customersPanel"
+                 hidden>
+
+            <div class="reservation-toolbar">
+                <input
+                    type="search"
+                    id="customerSearch"
+                    placeholder="Search customers..."
+                >
+            </div>
+
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Bookings</th>
+                            <th>Email Verification</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="customersTableBody">
+
+                        <tr>
+                            <td>Sarah Johnson</td>
+                            <td>sarah@email.com</td>
+                            <td>+961 70 123 456</td>
+                            <td>3</td>
+                            <td>
+                                <span class="status-badge confirmed">
+                                    Verified
+                                </span>
+                            </td>
+                            <td>
+                                <button class="table-action"
+                                        type="button">
+                                    View Bookings
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Michael Smith</td>
+                            <td>michael@email.com</td>
+                            <td>+961 71 234 567</td>
+                            <td>2</td>
+                            <td>
+                                <span class="status-badge confirmed">
+                                    Verified
+                                </span>
+                            </td>
+                            <td>
+                                <button class="table-action"
+                                        type="button">
+                                    View Bookings
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- PAYMENTS PANEL -->
+        <section class="reservation-panel"
+                 id="paymentsPanel"
+                 hidden>
+
+            <div class="reservation-toolbar">
+
+                <input
+                    type="search"
+                    id="paymentSearch"
+                    placeholder="Search payments..."
+                >
+
+                <select id="paymentStatusFilter">
+                    <option value="">All Payments</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Unpaid">Unpaid</option>
+                </select>
+
+            </div>
+
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Reservation #</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Payment Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="paymentsTableBody">
+
+                        <tr>
+                            <td>#PAY-001</td>
+                            <td>#BB-1001</td>
+                            <td>Sarah Johnson</td>
+                            <td>$450</td>
+                            <td>Dec 15, 2026</td>
+                            <td>
+                                <span class="status-badge confirmed">
+                                    Paid
+                                </span>
+                            </td>
+                            <td>
+                                <button class="table-action"
+                                        type="button">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>#PAY-002</td>
+                            <td>#BB-1002</td>
+                            <td>Michael Smith</td>
+                            <td>$800</td>
+                            <td>Dec 16, 2026</td>
+                            <td>
+                                <span class="status-badge pending">
+                                    Unpaid
+                                </span>
+                            </td>
+                            <td>
+                                <button class="table-action"
+                                        type="button">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- CONFIRMATION DIALOG -->
+<dialog id="adminConfirmationDialog">
+
+    <div class="confirmation-content">
+        <h2 id="confirmationTitle">Confirm Action</h2>
+
+        <p id="confirmationMessage">
+            Are you sure you want to continue?
+        </p>
+
+        <div class="confirmation-actions">
+            <button type="button" id="confirmationCancel">
+                Cancel
+            </button>
+
+            <button type="button" id="confirmationConfirm">
+                Confirm
+            </button>
+        </div>
+    </div>
+
+</dialog>
+
+
+<script src="../assets/js/admin-reservations.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,463 @@
+
+/* =========================================
+   BONJOUR BEIRUT - MY ACCOUNT
+   PAGE 03
+========================================= */
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f9f1e5;
+    color: #20352d;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.site-header {
+    height: 49px;
+    width: 100%;
+    background-color: #15382b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7.5%;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 175px;
+    height: auto;
+    max-height: 38px;
+    object-fit: contain;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.main-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: #e4c69e;
+}
+
+.nav-dot {
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.page-shell {
+    width: 90%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.page-heading {
+    text-align: center;
+    padding: 20px 0 19px;
+}
+
+.page-heading h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    color: #20251d;
+    margin-bottom: 7px;
+}
+
+.page-heading p {
+    font-size: 9px;
+    color: #77736a;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.account-layout {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 19px;
+    align-items: start;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.side-link {
+    height: 29px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e4d8c6;
+    border-radius: 5px;
+    background-color: #fffaf2;
+    color: #20352d;
+    text-decoration: none;
+    font-size: 9px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.side-link:hover {
+    background-color: #eee2d1;
+}
+
+.side-link.selected {
+    background-color: #a6512a;
+    color: #ffffff;
+    border-color: #a6512a;
+}
+
+.account-photo {
+    width: 100%;
+    height: 282px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 6px;
+    margin-top: 9px;
+}
+
+/* =========================================
+   CONTENT CARDS
+========================================= */
+
+.account-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.panel {
+    background-color: rgba(255, 250, 242, 0.48);
+    border: 1px solid #e4d8c6;
+    border-radius: 11px;
+    padding: 17px;
+}
+
+.panel h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    color: #25271f;
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   PERSONAL INFORMATION
+========================================= */
+
+.profile-panel {
+    min-height: 262px;
+}
+
+.form-field {
+    margin-bottom: 11px;
+}
+
+.form-field label {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #292b24;
+}
+
+.form-field input {
+    width: 100%;
+    height: 29px;
+    padding: 0 9px;
+    border: 1px solid #e2d7c7;
+    border-radius: 4px;
+    background-color: #fffaf3;
+    color: #5e5a53;
+    font-size: 9px;
+    outline: none;
+}
+
+.form-field input:focus {
+    border-color: #a6512a;
+    box-shadow: 0 0 0 2px rgba(166, 81, 42, 0.1);
+}
+
+.field-error {
+    display: block;
+    color: #b43e32;
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 13px;
+}
+
+.button {
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 9px 15px;
+    transition: background-color 0.2s ease;
+}
+
+.button-primary {
+    background-color: #20422f;
+    color: #ffffff;
+}
+
+.button-primary:hover {
+    background-color: #15382b;
+}
+
+.button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-feedback {
+    font-size: 9px;
+    color: #20422f;
+}
+
+/* =========================================
+   MY BOOKINGS
+========================================= */
+
+.bookings-panel {
+    min-height: 195px;
+}
+
+.bookings-panel h2 {
+    margin-bottom: 10px;
+}
+
+.booking-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.booking-row {
+    min-height: 71px;
+    display: grid;
+    grid-template-columns: 79px minmax(110px, 1fr) auto auto;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #e8dece;
+    padding: 5px 0;
+}
+
+.room-photo {
+    width: 79px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.booking-info h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 10px;
+    margin-bottom: 3px;
+    color: #272a23;
+}
+
+.booking-info p {
+    font-size: 9px;
+    color: #77736b;
+    margin-bottom: 2px;
+}
+
+.status {
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 8px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-confirmed {
+    background-color: #dce9d3;
+    color: #345c32;
+}
+
+.status-completed {
+    background-color: #dce2e3;
+    color: #526267;
+}
+
+.button-outline {
+    border: 1px solid #e2d7c7;
+    background-color: #fffaf2;
+    color: #29352d;
+    white-space: nowrap;
+    padding: 9px 14px;
+}
+
+.button-outline:hover {
+    background-color: #eee5d7;
+}
+
+/* =========================================
+   BOOKING DETAILS DIALOG
+========================================= */
+
+.details-dialog {
+    width: min(420px, 90%);
+    margin: auto;
+    padding: 22px;
+    border: 1px solid #e4d8c6;
+    border-radius: 10px;
+    background-color: #fffaf2;
+    color: #20352d;
+}
+
+.details-dialog::backdrop {
+    background: rgba(21, 56, 43, 0.55);
+}
+
+.dialog-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.dialog-heading h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+}
+
+.close-dialog {
+    border: none;
+    background: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #20352d;
+}
+
+.dialog-content {
+    font-size: 12px;
+    line-height: 2;
+}
+
+.dialog-actions {
+    margin-top: 18px;
+    text-align: right;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 700px) {
+
+    .site-header {
+        padding: 0 4%;
+    }
+
+    .brand img {
+        width: 135px;
+    }
+
+    .main-nav {
+        gap: 12px;
+    }
+
+    .main-nav a {
+        font-size: 9px;
+    }
+
+    .page-shell {
+        width: 92%;
+    }
+
+    .account-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .account-photo {
+        grid-column: 1 / -1;
+        height: 220px;
+    }
+
+    .booking-row {
+        grid-template-columns: 65px minmax(90px, 1fr);
+        gap: 8px;
+        padding: 12px 0;
+    }
+
+    .room-photo {
+        width: 65px;
+        height: 48px;
+    }
+
+    .status,
+    .details-button {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .main-nav {
+        gap: 8px;
+    }
+
+    .brand img {
+        width: 110px;
+    }
+
+    .booking-row {
+        grid-template-columns: 55px minmax(0, 1fr);
+    }
+
+    .room-photo {
+        width: 55px;
+    }
+
+}

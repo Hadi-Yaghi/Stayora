@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | Bonjour Beirut</title>
+
+    <link rel="stylesheet" href="assets/css/account.css">
+    <script src="assets/js/account.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="assets/logo/logo-light.svg" alt="Bonjour Beirut">
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="reservation.html">Reservation</a>
+            <a class="active" href="account.html">My Account</a>
+            <button class="nav-dot" type="button">●</button>
+        </nav>
+    </header>
+
+    <!-- PAGE TITLE -->
+    <main class="page-shell">
+
+        <div class="page-heading">
+            <h1>My Account</h1>
+            <p>Manage your personal information and view your bookings.</p>
+        </div>
+
+        <div class="account-layout">
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+
+                <a class="side-link selected"
+                   href="#personal-information"
+                   data-section-link="personal-information">
+                    ♙ Personal Information
+                </a>
+
+                <a class="side-link"
+                   href="#my-bookings"
+                   data-section-link="my-bookings">
+                    ▣ My Bookings
+                </a>
+
+                <img
+                    class="account-photo"
+                    src="assets/images/account.jpg"
+                    alt="Beirut balcony">
+
+            </aside>
+
+            <!-- CONTENT -->
+            <div class="account-content">
+
+                <!-- PERSONAL INFORMATION -->
+                <section class="panel profile-panel"
+                         id="personal-information">
+
+                    <h2>Personal Information</h2>
+
+                    <form id="profile-form" novalidate>
+
+                        <div class="form-field">
+                            <label for="full-name">Full Name</label>
+                            <input
+                                id="full-name"
+                                name="fullName"
+                                type="text"
+                                value="Dalal Haddad"
+                                required
+                                minlength="2">
+                            <small class="field-error" id="name-error"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="email">Email Address</label>
+                            <input
+                                id="email"
+                                name="email"
+                                type="email"
+                                value="dalal.haddad@example.com"
+                                required>
+                            <small class="field-error" id="email-error"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="phone">Phone Number</label>
+                            <input
+                                id="phone"
+                                name="phone"
+                                type="tel"
+                                value="+961 | 70 123 456"
+                                required>
+                            <small class="field-error" id="phone-error"></small>
+                        </div>
+
+                        <div class="form-actions">
+                            <button
+                                class="button button-primary"
+                                type="submit"
+                                id="save-button">
+                                Save Changes
+                            </button>
+
+                            <span id="save-feedback"
+                                  class="form-feedback"
+                                  role="status">
+                            </span>
+                        </div>
+
+                    </form>
+                </section>
+
+                <!-- MY BOOKINGS -->
+                <section class="panel bookings-panel" id="my-bookings">
+
+                    <h2>My Bookings</h2>
+
+                    <div class="booking-list" id="booking-list">
+
+                        <!-- BOOKING 1 -->
+                        <article class="booking-row">
+
+                            <img
+                                src="assets/images/room0.jpg"
+                                alt="Deluxe Room"
+                                class="room-photo">
+
+                            <div class="booking-info">
+                                <h3>Deluxe Room</h3>
+                                <p>Apr 14 – 17, 2025</p>
+                                <p>3 Nights · 2 Guests</p>
+                            </div>
+
+                            <span class="status status-confirmed">
+                                Confirmed
+                            </span>
+
+                            <button
+                                class="button button-outline details-button"
+                                type="button"
+                                data-booking="deluxe">
+                                View Details
+                            </button>
+
+                        </article>
+
+                        <!-- BOOKING 2 -->
+                        <article class="booking-row">
+
+                            <img
+                                src="assets/images/room2.jpg"
+                                alt="Family Suite"
+                                class="room-photo">
+
+                            <div class="booking-info">
+                                <h3>Family Suite</h3>
+                                <p>May 02 – 05, 2025</p>
+                                <p>3 Nights · 4 Guests</p>
+                            </div>
+
+                            <span class="status status-completed">
+                                Completed
+                            </span>
+
+                            <button
+                                class="button button-outline details-button"
+                                type="button"
+                                data-booking="family">
+                                View Details
+                            </button>
+
+                        </article>
+
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- BOOKING DETAILS DIALOG -->
+    <dialog class="details-dialog" id="booking-dialog">
+
+        <div class="dialog-heading">
+            <h2 id="dialog-title">Booking Details</h2>
+
+            <button
+                class="close-dialog"
+                type="button"
+                id="close-dialog">
+                ×
+            </button>
+        </div>
+
+        <div id="dialog-content" class="dialog-content"></div>
+
+        <div class="dialog-actions">
+            <button
+                class="button button-primary"
+                type="button"
+                id="dialog-done">
+                Close
+            </button>
+        </div>
+
+    </dialog>
+
+</body>
+</html>

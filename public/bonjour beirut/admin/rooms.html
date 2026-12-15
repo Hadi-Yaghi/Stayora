@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Room Management | Bonjour Beirut Admin</title>
+
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <script src="../assets/js/rooms.js" defer></script>
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+    <img src="../assets/logo/logo-light.svg" alt="Bonjour Beirut">
+    <p>Admin Panel</p>
+</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-link">
+                    <span class="nav-icon">▦</span>
+                    Dashboard
+                </a>
+
+                <a href="rooms.html" class="nav-link active">
+                    <span class="nav-icon">▤</span>
+                    Rooms
+                </a>
+
+                <a href="reservation-management.html" class="nav-link">
+    <span class="nav-icon">▣</span>
+    Reservations
+</a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="../login.html" class="logout-link">
+                    <span>↪</span>
+                    Logout
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="rooms-main">
+
+            <!-- PAGE HEADER -->
+            <header class="rooms-header">
+
+                <div>
+                    <h1>Room Management</h1>
+
+                    <p>
+                        Manage hotel rooms, view details and update availability.
+                    </p>
+                </div>
+
+                <a href="room-form.html" class="add-room-btn">
+                    + Add Room
+                </a>
+
+            </header>
+
+
+            <!-- SEARCH AND FILTERS -->
+            <section class="rooms-toolbar">
+
+                <div class="room-search">
+
+                    <input
+                        type="search"
+                        id="room-search"
+                        placeholder="Search by room number or type..."
+                        aria-label="Search rooms"
+                    >
+
+                    <span>⌕</span>
+
+                </div>
+
+
+                <select id="room-type-filter"
+                        aria-label="Filter by room type">
+
+                    <option value="all">All Types</option>
+                    <option value="deluxe">Deluxe Room</option>
+                    <option value="executive">Executive Suite</option>
+                    <option value="family">Family Suite</option>
+                    <option value="signature">Signature Suite</option>
+
+                </select>
+
+
+                <select id="room-status-filter"
+                        aria-label="Filter by room status">
+
+                    <option value="all">All Statuses</option>
+                    <option value="available">Available</option>
+                    <option value="booked">Booked</option>
+                    <option value="maintenance">Maintenance</option>
+
+                </select>
+
+            </section>
+
+
+            <!-- ROOMS TABLE -->
+            <section class="rooms-table-section">
+
+                <div class="rooms-table-wrapper">
+
+                    <table class="rooms-table">
+
+                        <thead>
+                            <tr>
+                                <th>Room No.</th>
+                                <th>Room Type</th>
+                                <th>Capacity</th>
+                                <th>Price / Night</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="rooms-table-body">
+
+                            <!-- ROOM 101 -->
+                            <tr data-room-id="101"
+                                data-type="deluxe"
+                                data-status="available">
+
+                                <td>101</td>
+                                <td>Deluxe Room</td>
+                                <td>2 Guests</td>
+                                <td>$120</td>
+
+                                <td>
+                                    <span class="room-status available">
+                                        Available
+                                    </span>
+                                </td>
+
+                                <td class="room-actions">
+
+                                    <button type="button"
+                                            class="room-action view-room"
+                                            aria-label="View room 101"
+                                            data-room-id="101">
+                                        ⌕
+                                    </button>
+
+                                    <button type="button"
+                                            class="room-action edit-room"
+                                            aria-label="Edit room 101"
+                                            data-room-id="101">
+                                        ✎
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- ROOM 102 -->
+                            <tr data-room-id="102"
+                                data-type="deluxe"
+                                data-status="booked">
+
+                                <td>102</td>
+                                <td>Deluxe Room</td>
+                                <td>2 Guests</td>
+                                <td>$120</td>
+
+                                <td>
+                                    <span class="room-status booked">
+                                        Booked
+                                    </span>
+                                </td>
+
+                                <td class="room-actions">
+
+                                    <button type="button"
+                                            class="room-action view-room"
+                                            aria-label="View room 102"
+                                            data-room-id="102">
+                                        ⌕
+                                    </button>
+
+                                    <button type="button"
+                                            class="room-action edit-room"
+                                            aria-label="Edit room 102"
+                                            data-room-id="102">
+                                        ✎
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- ROOM 201 -->
+                            <tr data-room-id="201"
+                                data-type="executive"
+                                data-status="available">
+
+                                <td>201</td>
+                                <td>Executive Suite</td>
+                                <td>2 Guests</td>
+                                <td>$180</td>
+
+                                <td>
+                                    <span class="room-status available">
+                                        Available
+                                    </span>
+                                </td>
+
+                                <td class="room-actions">
+
+                                    <button type="button"
+                                            class="room-action view-room"
+                                            aria-label="View room 201"
+                                            data-room-id="201">
+                                        ⌕
+                                    </button>
+
+                                    <button type="button"
+                                            class="room-action edit-room"
+                                            aria-label="Edit room 201"
+                                            data-room-id="201">
+                                        ✎
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- ROOM 202 -->
+                            <tr data-room-id="202"
+                                data-type="family"
+                                data-status="available">
+
+                                <td>202</td>
+                                <td>Family Suite</td>
+                                <td>4 Guests</td>
+                                <td>$240</td>
+
+                                <td>
+                                    <span class="room-status available">
+                                        Available
+                                    </span>
+                                </td>
+
+                                <td class="room-actions">
+
+                                    <button type="button"
+                                            class="room-action view-room"
+                                            aria-label="View room 202"
+                                            data-room-id="202">
+                                        ⌕
+                                    </button>
+
+                                    <button type="button"
+                                            class="room-action edit-room"
+                                            aria-label="Edit room 202"
+                                            data-room-id="202">
+                                        ✎
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- ROOM 301 -->
+                            <tr data-room-id="301"
+                                data-type="deluxe"
+                                data-status="maintenance">
+
+                                <td>301</td>
+                                <td>Deluxe Room</td>
+                                <td>2 Guests</td>
+                                <td>$120</td>
+
+                                <td>
+                                    <span class="room-status maintenance">
+                                        Maintenance
+                                    </span>
+                                </td>
+
+                                <td class="room-actions">
+
+                                    <button type="button"
+                                            class="room-action view-room"
+                                            aria-label="View room 301"
+                                            data-room-id="301">
+                                        ⌕
+                                    </button>
+
+                                    <button type="button"
+                                            class="room-action edit-room"
+                                            aria-label="Edit room 301"
+                                            data-room-id="301">
+                                        ✎
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                            <!-- NO RESULTS -->
+                            <tr id="no-rooms-message" hidden>
+                                <td colspan="6">
+                                    No rooms found.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- PAGINATION -->
+            <footer class="rooms-footer">
+
+                <p id="rooms-count">
+                    Showing 1–5 of 24 rooms
+                </p>
+
+                <div class="rooms-pagination"
+                     aria-label="Room pages">
+
+                    <button type="button"
+                            class="page-btn"
+                            id="previous-page"
+                            aria-label="Previous page">
+                        ‹
+                    </button>
+
+                    <button type="button"
+                            class="page-btn active"
+                            data-page="1">
+                        1
+                    </button>
+
+                    <button type="button"
+                            class="page-btn"
+                            data-page="2">
+                        2
+                    </button>
+
+                    <button type="button"
+                            class="page-btn"
+                            data-page="3">
+                        3
+                    </button>
+
+                    <button type="button"
+                            class="page-btn"
+                            data-page="4">
+                        4
+                    </button>
+
+                    <button type="button"
+                            class="page-btn"
+                            data-page="5">
+                        5
+                    </button>
+
+                    <button type="button"
+                            class="page-btn"
+                            id="next-page"
+                            aria-label="Next page">
+                        ›
+                    </button>
+
+                </div>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add/Edit Room | Bonjour Beirut</title>
+
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+
+    <div class="admin-layout room-form-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <img src="../assets/logo/logo-light.svg" alt="Bonjour Beirut">
+                <p>Admin Panel</p>
+            </div>
+
+            <nav class="admin-nav">
+                <a href="dashboard.html">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="rooms.html" class="active">
+                    <span>▤</span> Rooms
+                </a>
+
+                <a href="reservation-management.html"
+                    <span>▣</span> Reservations
+                </a>
+            </nav>
+
+            <a href="../login.html" class="admin-logout">
+                <span>↪</span> Logout
+            </a>
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main room-form-main">
+
+            <header class="room-form-header">
+                <h1>Add/Edit Room</h1>
+                <p>Create a new room or update an existing room.</p>
+            </header>
+
+
+            <form id="roomForm" class="room-form">
+
+                <div class="room-form-grid">
+
+                    <!-- LEFT CARD: ROOM INFORMATION -->
+                    <section class="room-form-card room-information">
+
+                        <h3>Room Information</h3>
+
+                        <div class="form-group">
+                            <label for="roomNumber">Room Number *</label>
+                            <input
+                                type="text"
+                                id="roomNumber"
+                                name="roomNumber"
+                                value="301"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="roomType">Room Type *</label>
+                                <select id="roomType" name="roomType" required>
+                                    <option value="Deluxe Room" selected>Deluxe Room</option>
+                                    <option value="Executive Suite">Executive Suite</option>
+                                    <option value="Family Suite">Family Suite</option>
+                                    <option value="Standard Room">Standard Room</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="capacity">Capacity *</label>
+                                <select id="capacity" name="capacity" required>
+                                    <option value="2" selected>2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                    <option value="5">5 Guests</option>
+                                    <option value="6">6 Guests</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="price">Price per Night *</label>
+                            <div class="price-input">
+                                <span>$</span>
+                                <input
+                                    type="number"
+                                    id="price"
+                                    name="price"
+                                    value="120"
+                                    min="1"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Room Description</label>
+                            <textarea
+                                id="description"
+                                name="description"
+                                rows="2"
+                            >A cozy and elegant room with a city view, perfect for a relaxing stay in Beirut.</textarea>
+                        </div>
+
+                    </section>
+
+
+                    <!-- RIGHT CARD: IMAGES AND AMENITIES -->
+                    <section class="room-form-card room-images-card">
+
+                        <h3>Room Images</h3>
+
+                        <div class="room-image-upload">
+
+                            <div class="main-room-image">
+                                <img
+                                    id="mainRoomPreview"
+                                    src="../assets/images/room0.jpg"
+                                    alt="Room preview"
+                                >
+                            </div>
+
+                            <label for="roomImages" class="upload-box">
+                                <span>⇧</span>
+                                Upload Images
+                                <small>(JPG, PNG)</small>
+                            </label>
+
+                            <input
+                                type="file"
+                                id="roomImages"
+                                name="roomImages"
+                                accept="image/jpeg,image/png"
+                                multiple
+                                hidden
+                            >
+
+                        </div>
+
+                        <div class="room-image-thumbnails" id="roomImageThumbnails">
+
+                            <img src="../assets/images/room0.jpg" alt="Room image 1">
+
+                            <img src="../assets/images/room2.jpg" alt="Room image 2">
+
+                            <img src="../assets/images/room0.jpg" alt="Room image 3">
+
+                        </div>
+
+
+                        <div class="amenities-section">
+                            <h3>Amenities</h3>
+
+                            <div class="amenities-grid">
+
+                                <label>
+                                    <input type="checkbox" name="amenities" value="Wi-Fi" checked>
+                                    Wi-Fi
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="amenities" value="Air Conditioning" checked>
+                                    Air Conditioning
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="amenities" value="TV" checked>
+                                    TV
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="amenities" value="Mini Bar" checked>
+                                    Mini Bar
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="amenities" value="Private Bathroom" checked>
+                                    Private Bathroom
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="amenities" value="Balcony" checked>
+                                    Balcony
+                                </label>
+
+                            </div>
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- ACTION BUTTONS -->
+                <div class="room-form-actions">
+                    <a href="rooms.html" class="cancel-room-btn">Cancel</a>
+                    <button type="submit" class="save-room-btn">Save Room</button>
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+    <script src="../assets/js/room-form.js"></script>
+</body>
+</html>

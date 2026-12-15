@@ -10,6 +10,7 @@ use App\Http\Controllers\AdminBookingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminCustomerController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\DashboardController;
 
 
 // Health Check
@@ -82,6 +83,13 @@ Route::get('/rooms/{id}', [
 Route::prefix('admin')
     ->middleware(['auth:sanctum', 'role:admin'])
     ->group(function () {
+
+        // Dashboard
+
+        Route::get('/dashboard', [
+            DashboardController::class, 'index'
+        ])->middleware('throttle:30,1,admin-dashboard');
+
 
         // Room Management
 

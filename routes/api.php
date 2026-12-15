@@ -9,6 +9,7 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\AdminBookingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminCustomerController;
+use App\Http\Controllers\PaymentController;
 
 
 // Health Check
@@ -126,6 +127,22 @@ Route::prefix('admin')
         Route::get('/customers/{id}', [
             AdminCustomerController::class, 'show'
         ])->whereNumber('id');
+
+
+        // Payment Management
+
+        Route::get('/payments', [
+            PaymentController::class, 'index'
+        ]);
+
+        Route::get('/payments/{id}', [
+            PaymentController::class, 'show'
+        ])->whereNumber('id');
+
+        Route::patch('/payments/{id}/mark-paid', [
+            PaymentController::class, 'markAsPaid'
+        ])->whereNumber('id')
+          ->middleware('throttle:30,1,mark-payment-paid');
 
     });
 

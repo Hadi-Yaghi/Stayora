@@ -66,9 +66,9 @@ class BookingResource extends JsonResource
 
             'room' => $this->whenLoaded(
                 'room',
-                function () use ($request) {
+                function ($room) use ($request) {
 
-                    return (new RoomResource($this->room))
+                    return (new RoomResource($room))
                         ->resolve($request);
                 }
             ),
@@ -102,26 +102,10 @@ class BookingResource extends JsonResource
 
             'payment' => $this->whenLoaded(
                 'payment',
-                function ($payment) {
+                function ($payment) use ($request) {
 
-                    return [
-
-                        'id' => $payment->id,
-
-                        'booking_id' => $payment->booking_id,
-
-                        'amount' => (string) $payment->amount,
-
-                        'payment_method' => $payment->payment_method,
-
-                        'status' => $payment->status,
-
-                        'paid_at' =>
-                            $payment->paid_at?->toIso8601String(),
-
-                        'recorded_by' => $payment->recorded_by
-
-                    ];
+                    return (new PaymentResource($payment))
+                        ->resolve($request);
                 }
             )
 

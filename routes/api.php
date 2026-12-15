@@ -5,6 +5,7 @@ use App\Http\Controllers\HealthController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\RoomController;
+use App\Http\Controllers\BookingController;
 
 
 // Health Check
@@ -105,8 +106,31 @@ Route::prefix('customer')
     ->middleware(['auth:sanctum', 'role:customer'])
     ->group(function () {
 
-        // Customer profile routes
+        // Customer Profile Routes
+        // Will be implemented later.
 
-        // Reservation routes
+
+        // Reservation Routes
+
+        Route::middleware('email.verified')
+            ->group(function () {
+
+                Route::post('/bookings', [
+                    BookingController::class, 'store'
+                ])->middleware('throttle:5,1,create-booking');
+
+
+                Route::post('/bookings/{id}/verify', [
+                    BookingController::class, 'verify'
+                ])->whereNumber('id')
+                  ->middleware('throttle:10,1,verify-booking');
+
+
+                Route::post('/bookings/{id}/resend-code', [
+                    BookingController::class, 'resend'
+                ])->whereNumber('id')
+                  ->middleware('throttle:5,1,resend-booking');
+
+            });
 
     });

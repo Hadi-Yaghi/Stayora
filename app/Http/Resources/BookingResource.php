@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+use BackedEnum;
+
+class BookingResource extends JsonResource
+{
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+
+            'booking_reference' => $this->booking_reference,
+
+            'user_id' => $this->user_id,
+
+            'room_id' => $this->room_id,
+
+            'guest_name' => $this->guest_name,
+
+            'guest_email' => $this->guest_email,
+
+            'guest_phone' => $this->guest_phone,
+
+            'check_in' => $this->check_in->toDateString(),
+
+            'check_out' => $this->check_out->toDateString(),
+
+            'nights' => (int) $this->check_in
+                ->diff($this->check_out)->days,
+
+            'guest_count' => (int) $this->guest_count,
+
+            'price_per_night' => (string) $this->price_per_night,
+
+            'total_amount' => (string) $this->total_amount,
+
+            'status' => $this->status instanceof BackedEnum
+                ? $this->status->value
+                : $this->status,
+
+            'verified_at' => $this->verified_at
+                ?->toIso8601String(),
+
+            'approved_at' => $this->approved_at
+                ?->toIso8601String(),
+
+            'cancelled_at' => $this->cancelled_at
+                ?->toIso8601String(),
+
+            'completed_at' => $this->completed_at
+                ?->toIso8601String(),
+
+            'created_at' => $this->created_at
+                ?->toIso8601String(),
+
+            'updated_at' => $this->updated_at
+                ?->toIso8601String(),
+
+            'room' => $this->whenLoaded('room', function () use ($request) {
+
+                return (new RoomResource($this->room))
+                    ->resolve($request);
+
+            })
+        ];
+    }
+}

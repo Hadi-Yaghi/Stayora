@@ -14,7 +14,8 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'full_name' => [
+
+            'name' => [
                 'required',
                 'string',
                 'max:100'
@@ -40,6 +41,7 @@ class RegisterRequest extends FormRequest
                 'max:72',
                 'confirmed'
             ]
+
         ];
     }
 }

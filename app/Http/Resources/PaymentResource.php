@@ -100,7 +100,7 @@ class PaymentResource extends JsonResource
 
                                     'id' => $user->id,
 
-                                    'full_name' => $user->full_name,
+                                    'name' => $user->name,
 
                                     'email' => $user->email,
 
@@ -125,7 +125,7 @@ class PaymentResource extends JsonResource
 
                         'id' => $admin->id,
 
-                        'full_name' => $admin->full_name,
+                        'name' => $admin->name,
 
                         'email' => $admin->email
 

@@ -21,7 +21,7 @@ class AdminCustomerService
 
             $query->where(function (Builder $query) use ($search) {
 
-                $query->where('full_name', 'like', $search)
+                $query->where('name', 'like', $search)
                     ->orWhere('email', 'like', $search)
                     ->orWhere('phone', 'like', $search);
 
@@ -57,19 +57,19 @@ class AdminCustomerService
     }
 
     public function getCustomer(int $id): User
-    {
-        return $this->customerQuery()
-            ->with([
-                'bookings' => function (Builder $query) {
+{
+    return $this->customerQuery()
+        ->with([
+            'bookings' => function ($query) {
 
-                    $query->with(['room', 'payment'])
-                        ->orderByDesc('created_at')
-                        ->orderByDesc('id');
+                $query->with(['room', 'payment'])
+                    ->orderByDesc('created_at')
+                    ->orderByDesc('id');
 
-                }
-            ])
-            ->findOrFail($id);
-    }
+            }
+        ])
+        ->findOrFail($id);
+}
 
     private function customerQuery(): Builder
     {

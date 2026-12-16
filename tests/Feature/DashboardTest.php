@@ -15,7 +15,7 @@ class DashboardTest extends TestCase
         $user = new User();
 
         $user->id = 1;
-        $user->full_name = 'Hotel Administrator';
+        $user->name = 'Hotel Administrator';
         $user->email = 'admin@example.com';
         $user->role = 'admin';
 

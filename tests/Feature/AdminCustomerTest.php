@@ -27,7 +27,7 @@ class AdminCustomerTest extends TestCase
         $user = new User();
 
         $user->id = 2;
-        $user->full_name = 'Test Customer';
+        $user->name = 'Test Customer';
         $user->email = 'customer@example.com';
         $user->phone = '70123456';
         $user->role = 'customer';
@@ -216,7 +216,7 @@ class AdminCustomerTest extends TestCase
             ->assertStatus(200)
             ->assertJsonPath('customers.0.id', 2)
             ->assertJsonPath(
-                'customers.0.full_name',
+                'customers.0.name',
                 'Test Customer'
             )
             ->assertJsonPath(

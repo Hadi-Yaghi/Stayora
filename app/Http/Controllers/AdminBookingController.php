@@ -5,14 +5,18 @@ namespace App\Http\Controllers;
 use App\Http\Requests\AdminBookingFilterRequest;
 use App\Http\Requests\UpdateBookingStatusRequest;
 use App\Http\Resources\BookingResource;
+use App\Models\Booking;
 use App\Services\AdminBookingService;
+use App\Services\BookingNotificationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Throwable;
 
 class AdminBookingController extends Controller
 {
     public function __construct(
-        private AdminBookingService $bookingService
+        private AdminBookingService $bookingService,
+        private BookingNotificationService $bookingNotificationService
     )
     {
     }
@@ -77,6 +81,8 @@ class AdminBookingController extends Controller
         $booking = $this->bookingService
             ->updateStatus($id, $status);
 
+        $this->notifyCustomer($booking);
+
         $message = match ($status) {
 
             'confirmed' =>
@@ -104,5 +110,19 @@ class AdminBookingController extends Controller
                 ->resolve($request)
 
         ], 200);
+    }
+
+    private function notifyCustomer(Booking $booking): void
+    {
+        try {
+
+            $this->bookingNotificationService
+                ->sendStatusUpdate($booking);
+
+        } catch (Throwable $exception) {
+
+            report($exception);
+
+        }
     }
 }

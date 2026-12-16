@@ -15,7 +15,7 @@ class UpdateProfileRequest extends FormRequest
     {
         return [
 
-            'full_name' => [
+            'name' => [
                 'sometimes',
                 'required',
                 'string',
@@ -52,14 +52,14 @@ class UpdateProfileRequest extends FormRequest
     {
         return [
 
-            'full_name.required' =>
-                'The full name cannot be empty.',
+            'name.required' =>
+                'The name cannot be empty.',
 
             'phone.required' =>
                 'The phone number cannot be empty.',
 
             'email.prohibited' =>
-                'The email address cannot be changed here.',
+                'You cannot change your email address.',
 
             'role.prohibited' =>
                 'You cannot change your account role.',
@@ -68,7 +68,7 @@ class UpdateProfileRequest extends FormRequest
                 'Please use the change password endpoint.',
 
             'email_verified_at.prohibited' =>
-                'Email verification cannot be modified directly.'
+                'You cannot modify your email verification status.'
 
         ];
     }

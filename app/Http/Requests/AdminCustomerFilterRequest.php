@@ -33,7 +33,7 @@ class AdminCustomerFilterRequest extends FormRequest
             'sort_by' => [
                 'nullable',
                 Rule::in([
-                    'full_name',
+                    'name',
                     'created_at',
                     'bookings_count',
                     'total_spent'

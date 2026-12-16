@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Models\Payment;
+
 use App\Services\PaymentService;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -18,7 +19,7 @@ class PaymentTest extends TestCase
         $user = new User();
 
         $user->id = 1;
-        $user->full_name = 'Hotel Administrator';
+        $user->name = 'Hotel Administrator';
         $user->email = 'admin@example.com';
         $user->role = 'admin';
 

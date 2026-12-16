@@ -3,8 +3,8 @@
 namespace App\Services;
 
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AuthService
 {
@@ -12,10 +12,14 @@ class AuthService
     {
         $user = new User();
 
-        $user->full_name = $data['full_name'];
+        $user->name = $data['name'];
+
         $user->email = $data['email'];
+
         $user->phone = $data['phone'];
+
         $user->password = Hash::make($data['password']);
+
         $user->role = 'customer';
 
         $user->save();
@@ -25,12 +29,16 @@ class AuthService
 
     public function login(array $data): ?User
     {
-        $authenticated = Auth::guard('web')->attempt([
-            'email' => $data['email'],
-            'password' => $data['password']
-        ]);
+        $credentials = [
 
-        if (!$authenticated) {
+            'email' => $data['email'],
+
+            'password' => $data['password']
+
+        ];
+
+        if (!Auth::guard('web')->attempt($credentials)) {
+
             return null;
         }
 

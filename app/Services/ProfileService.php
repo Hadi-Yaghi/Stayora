@@ -20,9 +20,9 @@ class ProfileService
         array $data
     ): User
     {
-        if (array_key_exists('full_name', $data)) {
+        if (array_key_exists('name', $data)) {
 
-            $user->full_name = $data['full_name'];
+            $user->name = $data['name'];
         }
 
         if (array_key_exists('phone', $data)) {
@@ -30,7 +30,7 @@ class ProfileService
             $user->phone = $data['phone'];
         }
 
-        if ($user->isDirty(['full_name', 'phone'])) {
+        if ($user->isDirty(['name', 'phone'])) {
 
             $user->save();
         }

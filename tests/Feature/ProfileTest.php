@@ -14,7 +14,7 @@ class ProfileTest extends TestCase
         $user = new User();
 
         $user->id = 1;
-        $user->full_name = 'Test Customer';
+        $user->name = 'Test Customer';
         $user->email = 'customer@example.com';
         $user->phone = '70123456';
         $user->role = 'customer';
@@ -35,7 +35,7 @@ class ProfileTest extends TestCase
     public function test_guest_cannot_update_profile(): void
     {
         $this->patchJson('/api/customer/profile', [
-            'full_name' => 'Updated Name'
+            'name' => 'Updated Name'
         ])->assertStatus(401);
     }
 
@@ -70,7 +70,7 @@ class ProfileTest extends TestCase
             ->assertStatus(200)
             ->assertJsonPath('user.id', 1)
             ->assertJsonPath(
-                'user.full_name',
+                'user.name',
                 'Test Customer'
             )
             ->assertJsonPath(
@@ -115,13 +115,13 @@ class ProfileTest extends TestCase
 
         $updatedUser = clone $user;
 
-        $updatedUser->full_name = 'Updated Customer';
+        $updatedUser->name = 'Updated Customer';
         $updatedUser->phone = '71123456';
 
         $this->actingAs($user, 'web');
 
         $data = [
-            'full_name' => 'Updated Customer',
+            'name' => 'Updated Customer',
             'phone' => '71123456'
         ];
 
@@ -134,7 +134,7 @@ class ProfileTest extends TestCase
         $this->patchJson('/api/customer/profile', $data)
             ->assertStatus(200)
             ->assertJsonPath(
-                'user.full_name',
+                'user.name',
                 'Updated Customer'
             )
             ->assertJsonPath(
@@ -170,7 +170,7 @@ class ProfileTest extends TestCase
                 '71123456'
             )
             ->assertJsonPath(
-                'user.full_name',
+                'user.name',
                 'Test Customer'
             );
     }
@@ -185,10 +185,10 @@ class ProfileTest extends TestCase
         );
 
         $this->patchJson('/api/customer/profile', [
-            'full_name' => ''
+            'name' => ''
         ])
             ->assertStatus(422)
-            ->assertJsonValidationErrors('full_name');
+            ->assertJsonValidationErrors('name');
     }
 
     public function test_excessive_name_length_is_rejected(): void
@@ -199,10 +199,10 @@ class ProfileTest extends TestCase
         );
 
         $this->patchJson('/api/customer/profile', [
-            'full_name' => str_repeat('A', 101)
+            'name' => str_repeat('A', 101)
         ])
             ->assertStatus(422)
-            ->assertJsonValidationErrors('full_name');
+            ->assertJsonValidationErrors('name');
     }
 
     public function test_empty_phone_is_rejected(): void

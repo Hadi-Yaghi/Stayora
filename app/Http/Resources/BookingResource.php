@@ -84,7 +84,7 @@ class BookingResource extends JsonResource
 
                         'id' => $user->id,
 
-                        'full_name' => $user->full_name,
+                        'name' => $user->name,
 
                         'email' => $user->email,
 

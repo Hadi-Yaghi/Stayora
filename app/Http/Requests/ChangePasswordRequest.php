@@ -26,6 +26,7 @@ class ChangePasswordRequest extends FormRequest
                 'string',
                 'min:8',
                 'max:72',
+                'regex:/\A(?=.*[0-9])(?=.*[\p{P}\p{S}]).{8,}\z/u',
                 'different:current_password',
                 'confirmed'
             ]
@@ -51,6 +52,9 @@ class ChangePasswordRequest extends FormRequest
 
             'password.max' =>
                 'The new password cannot exceed 72 characters.',
+
+            'password.regex' =>
+                'The new password must contain at least one number and one special character.',
 
             'password.different' =>
                 'The new password must be different from the current password.',

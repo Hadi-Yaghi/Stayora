@@ -285,7 +285,7 @@ class ProfileTest extends TestCase
         );
 
         $this->patchJson('/api/customer/profile', [
-            'password' => 'NewPassword456'
+            'password' => 'NewPassword@456'
         ])
             ->assertStatus(422)
             ->assertJsonValidationErrors('password');
@@ -301,8 +301,8 @@ class ProfileTest extends TestCase
         );
 
         $this->patchJson('/api/customer/profile/password', [
-            'password' => 'NewPassword456',
-            'password_confirmation' => 'NewPassword456'
+            'password' => 'NewPassword@456',
+            'password_confirmation' => 'NewPassword@456'
         ])
             ->assertStatus(422)
             ->assertJsonValidationErrors('current_password');
@@ -317,8 +317,8 @@ class ProfileTest extends TestCase
 
         $this->patchJson('/api/customer/profile/password', [
             'current_password' => 'WrongPassword',
-            'password' => 'NewPassword456',
-            'password_confirmation' => 'NewPassword456'
+            'password' => 'NewPassword@456',
+            'password_confirmation' => 'NewPassword@456'
         ])
             ->assertStatus(422)
             ->assertJsonValidationErrors('current_password');
@@ -333,11 +333,15 @@ class ProfileTest extends TestCase
 
         $this->patchJson('/api/customer/profile/password', [
             'current_password' => 'OldPassword123',
-            'password' => '12345',
-            'password_confirmation' => '12345'
+            'password' => 'Ab1@c',
+            'password_confirmation' => 'Ab1@c'
         ])
             ->assertStatus(422)
-            ->assertJsonValidationErrors('password');
+            ->assertJsonValidationErrors('password')
+            ->assertJsonPath(
+                'errors.password.0',
+                'The new password must contain at least 8 characters.'
+            );
     }
 
     public function test_excessive_password_length_is_rejected(): void
@@ -347,7 +351,7 @@ class ProfileTest extends TestCase
             'web'
         );
 
-        $password = str_repeat('A', 73);
+        $password = str_repeat('A', 71) . '1@';
 
         $this->patchJson('/api/customer/profile/password', [
             'current_password' => 'OldPassword123',
@@ -355,23 +359,31 @@ class ProfileTest extends TestCase
             'password_confirmation' => $password
         ])
             ->assertStatus(422)
-            ->assertJsonValidationErrors('password');
+            ->assertJsonValidationErrors('password')
+            ->assertJsonPath(
+                'errors.password.0',
+                'The new password cannot exceed 72 characters.'
+            );
     }
 
     public function test_same_password_is_rejected(): void
     {
-        $this->actingAs(
-            $this->createCustomer(),
-            'web'
-        );
+        $user = $this->createCustomer();
+        $user->password = Hash::make('OldPassword@123');
+
+        $this->actingAs($user, 'web');
 
         $this->patchJson('/api/customer/profile/password', [
-            'current_password' => 'OldPassword123',
-            'password' => 'OldPassword123',
-            'password_confirmation' => 'OldPassword123'
+            'current_password' => 'OldPassword@123',
+            'password' => 'OldPassword@123',
+            'password_confirmation' => 'OldPassword@123'
         ])
             ->assertStatus(422)
-            ->assertJsonValidationErrors('password');
+            ->assertJsonValidationErrors('password')
+            ->assertJsonPath(
+                'errors.password.0',
+                'The new password must be different from the current password.'
+            );
     }
 
     public function test_password_confirmation_must_match(): void
@@ -383,11 +395,55 @@ class ProfileTest extends TestCase
 
         $this->patchJson('/api/customer/profile/password', [
             'current_password' => 'OldPassword123',
-            'password' => 'NewPassword456',
-            'password_confirmation' => 'DifferentPassword'
+            'password' => 'NewPassword@456',
+            'password_confirmation' => 'DifferentPassword@789'
         ])
             ->assertStatus(422)
-            ->assertJsonValidationErrors('password');
+            ->assertJsonValidationErrors('password')
+            ->assertJsonPath(
+                'errors.password.0',
+                'The password confirmation does not match.'
+            );
+    }
+
+    public function test_new_password_without_number_is_rejected(): void
+    {
+        $this->actingAs(
+            $this->createCustomer(),
+            'web'
+        );
+
+        $this->patchJson('/api/customer/profile/password', [
+            'current_password' => 'OldPassword123',
+            'password' => 'Password@',
+            'password_confirmation' => 'Password@'
+        ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('password')
+            ->assertJsonPath(
+                'errors.password.0',
+                'The new password must contain at least one number and one special character.'
+            );
+    }
+
+    public function test_new_password_without_symbol_is_rejected(): void
+    {
+        $this->actingAs(
+            $this->createCustomer(),
+            'web'
+        );
+
+        $this->patchJson('/api/customer/profile/password', [
+            'current_password' => 'OldPassword123',
+            'password' => 'Password123',
+            'password_confirmation' => 'Password123'
+        ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('password')
+            ->assertJsonPath(
+                'errors.password.0',
+                'The new password must contain at least one number and one special character.'
+            );
     }
 
     public function test_customer_can_change_password(): void
@@ -406,15 +462,15 @@ class ProfileTest extends TestCase
             ->once()
             ->with($user, [
                 'current_password' => 'OldPassword123',
-                'password' => 'NewPassword456'
+                'password' => 'NewPassword@456'
             ])
             ->andReturn($user);
 
         $this->withHeader('Origin', 'http://localhost')
             ->patchJson('/api/customer/profile/password', [
                 'current_password' => 'OldPassword123',
-                'password' => 'NewPassword456',
-                'password_confirmation' => 'NewPassword456'
+                'password' => 'NewPassword@456',
+                'password_confirmation' => 'NewPassword@456'
             ])
             ->assertStatus(200)
             ->assertJsonPath('login_required', true)

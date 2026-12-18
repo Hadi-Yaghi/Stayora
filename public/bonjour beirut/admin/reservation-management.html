@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reservation Management | Bonjour Beirut</title>
+
+    <link rel="stylesheet" href="../assets/css/admin.css">
+
+    <script type="module"
+            src="../assets/js/admin-reservations.js"></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout reservations-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+        <div class="sidebar-brand">
+
+            <img
+                src="../assets/logo/logo-light.svg"
+                alt="Bonjour Beirut"
+            >
+
+            <p>Admin Panel</p>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="sidebar-link">
+
+                <span>▦</span>
+                Dashboard
+
+            </a>
+
+            <a href="rooms.html" class="sidebar-link">
+
+                <span>▤</span>
+                Room Management
+
+            </a>
+
+            <a
+                href="reservation-management.html"
+                class="nav-link active"
+                aria-current="page">
+
+                <span class="nav-icon">▣</span>
+                Reservations
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a
+                href="../login.html"
+                class="logout-link"
+                id="adminLogout">
+
+                <span>↪</span>
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main
+        class="reservations-main"
+        style="visibility: hidden;">
+
+        <!-- HEADER -->
+        <header class="reservations-header">
+
+            <div>
+
+                <h1>Reservation Management</h1>
+
+                <p>
+                    Manage reservations, customers and payments
+                </p>
+
+            </div>
+
+
+            <div class="admin-user">
+
+                <span class="admin-avatar">A</span>
+
+                <span id="adminName">Administrator</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- MANAGEMENT TABS -->
+        <div class="reservation-tabs" role="tablist">
+
+            <button
+                class="reservation-tab active"
+                type="button"
+                role="tab"
+                data-tab="reservations"
+                aria-controls="reservationsPanel"
+                aria-selected="true">
+
+                Reservations
+
+            </button>
+
+            <button
+                class="reservation-tab"
+                type="button"
+                role="tab"
+                data-tab="customers"
+                aria-controls="customersPanel"
+                aria-selected="false">
+
+                Customers
+
+            </button>
+
+            <button
+                class="reservation-tab"
+                type="button"
+                role="tab"
+                data-tab="payments"
+                aria-controls="paymentsPanel"
+                aria-selected="false">
+
+                Payments
+
+            </button>
+
+        </div>
+
+
+        <!-- =====================================
+             RESERVATIONS PANEL
+        ====================================== -->
+
+        <section
+            class="reservation-panel active"
+            id="reservationsPanel"
+            role="tabpanel">
+
+            <!-- RESERVATION FILTERS -->
+            <div class="reservation-toolbar"
+                 style="flex-wrap: wrap;">
+
+                <input
+                    type="search"
+                    id="bookingSearch"
+                    placeholder="Search reservations..."
+                    aria-label="Search reservations"
+                >
+
+
+                <!-- ROOM TYPE -->
+                <select
+                    id="roomFilter"
+                    aria-label="Filter by room type">
+
+                    <option value="">All Room Types</option>
+
+                    <option value="classic">
+                        Classic Room
+                    </option>
+
+                    <option value="deluxe">
+                        Deluxe Room
+                    </option>
+
+                    <option value="family">
+                        Family Suite
+                    </option>
+
+                    <option value="suite">
+                        Signature Suite
+                    </option>
+
+                </select>
+
+
+                <!-- BOOKING STATUS -->
+                <select
+                    id="bookingStatusFilter"
+                    aria-label="Filter by reservation status">
+
+                    <option value="">All Statuses</option>
+
+                    <option value="pending_verification">
+                        Awaiting Verification
+                    </option>
+
+                    <option value="pending">
+                        Pending
+                    </option>
+
+                    <option value="confirmed">
+                        Confirmed
+                    </option>
+
+                    <option value="cancelled">
+                        Cancelled
+                    </option>
+
+                    <option value="completed">
+                        Completed
+                    </option>
+
+                    <option value="rejected">
+                        Rejected
+                    </option>
+
+                </select>
+
+
+                <!-- PAYMENT STATUS -->
+                <select
+                    id="bookingPaymentFilter"
+                    aria-label="Filter by payment status">
+
+                    <option value="">All Payment Statuses</option>
+
+                    <option value="pending">
+                        Unpaid
+                    </option>
+
+                    <option value="paid">
+                        Paid
+                    </option>
+
+                </select>
+
+
+                <!-- DATE FILTERS -->
+                <label>
+
+                    Check-in From
+
+                    <input
+                        type="date"
+                        id="checkInFrom"
+                    >
+
+                </label>
+
+                <label>
+
+                    Check-in To
+
+                    <input
+                        type="date"
+                        id="checkInTo"
+                    >
+
+                </label>
+
+            </div>
+
+
+            <!-- RESERVATION FEEDBACK -->
+            <p
+                id="reservationsMessage"
+                role="status"
+                aria-live="polite"
+                style="margin: 15px 0;">
+            </p>
+
+
+            <!-- RESERVATIONS TABLE -->
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Reservation #</th>
+
+                            <th>Customer</th>
+
+                            <th>Room</th>
+
+                            <th>Check-in</th>
+
+                            <th>Check-out</th>
+
+                            <th>Total</th>
+
+                            <th>Status</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="reservationsTableBody">
+
+                        <tr>
+
+                            <td colspan="8">
+
+                                Loading reservations...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- RESERVATION PAGINATION -->
+            <div class="table-footer">
+
+                <p id="reservationsCount"></p>
+
+                <div
+                    class="pagination"
+                    id="reservationsPagination">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CUSTOMERS PANEL
+        ====================================== -->
+
+        <section
+            class="reservation-panel"
+            id="customersPanel"
+            role="tabpanel"
+            hidden>
+
+            <!-- CUSTOMER FILTERS -->
+            <div class="reservation-toolbar">
+
+                <input
+                    type="search"
+                    id="customerSearch"
+                    placeholder="Search customers..."
+                    aria-label="Search customers"
+                >
+
+                <select
+                    id="customerVerificationFilter"
+                    aria-label="Filter by email verification">
+
+                    <option value="">
+                        All Customers
+                    </option>
+
+                    <option value="verified">
+                        Verified
+                    </option>
+
+                    <option value="unverified">
+                        Unverified
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- CUSTOMER FEEDBACK -->
+            <p
+                id="customersMessage"
+                role="status"
+                aria-live="polite"
+                style="margin: 15px 0;">
+            </p>
+
+
+            <!-- CUSTOMERS TABLE -->
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Customer</th>
+
+                            <th>Email</th>
+
+                            <th>Phone</th>
+
+                            <th>Bookings</th>
+
+                            <th>Email Verification</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="customersTableBody">
+
+                        <tr>
+
+                            <td colspan="6">
+
+                                Loading customers...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- CUSTOMER PAGINATION -->
+            <div class="table-footer">
+
+                <p id="customersCount"></p>
+
+                <div
+                    class="pagination"
+                    id="customersPagination">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PAYMENTS PANEL
+        ====================================== -->
+
+        <section
+            class="reservation-panel"
+            id="paymentsPanel"
+            role="tabpanel"
+            hidden>
+
+            <!-- PAYMENT FILTERS -->
+            <div class="reservation-toolbar">
+
+                <input
+                    type="search"
+                    id="paymentSearch"
+                    placeholder="Search payments..."
+                    aria-label="Search payments"
+                >
+
+
+                <select
+                    id="paymentStatusFilter"
+                    aria-label="Filter by payment status">
+
+                    <option value="">All Payments</option>
+
+                    <option value="paid">
+                        Paid
+                    </option>
+
+                    <option value="pending">
+                        Unpaid
+                    </option>
+
+                </select>
+
+
+                <select
+                    id="paymentBookingFilter"
+                    aria-label="Filter by reservation status">
+
+                    <option value="">
+                        All Reservation Statuses
+                    </option>
+
+                    <option value="confirmed">
+                        Confirmed
+                    </option>
+
+                    <option value="completed">
+                        Completed
+                    </option>
+
+                    <option value="cancelled">
+                        Cancelled
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- PAYMENT FEEDBACK -->
+            <p
+                id="paymentsMessage"
+                role="status"
+                aria-live="polite"
+                style="margin: 15px 0;">
+            </p>
+
+
+            <!-- PAYMENTS TABLE -->
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Payment ID</th>
+
+                            <th>Reservation #</th>
+
+                            <th>Customer</th>
+
+                            <th>Amount</th>
+
+                            <th>Payment Date</th>
+
+                            <th>Status</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="paymentsTableBody">
+
+                        <tr>
+
+                            <td colspan="7">
+
+                                Loading payments...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- PAYMENT PAGINATION -->
+            <div class="table-footer">
+
+                <p id="paymentsCount"></p>
+
+                <div
+                    class="pagination"
+                    id="paymentsPagination">
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================
+     DETAILS AND ADMIN ACTIONS DIALOG
+====================================== -->
+
+<dialog
+    id="adminConfirmationDialog"
+    aria-labelledby="confirmationTitle"
+    style="
+        width: min(650px, 92vw);
+        max-height: 85vh;
+        overflow-y: auto;
+    ">
+
+    <div class="confirmation-content">
+
+        <h2 id="confirmationTitle">
+
+            Details
+
+        </h2>
+
+
+        <!-- DYNAMIC DETAILS -->
+        <div
+            id="confirmationMessage"
+            style="
+                text-align: left;
+                line-height: 1.8;
+                overflow-wrap: anywhere;
+            ">
+
+        </div>
+
+
+        <!-- ACTION FEEDBACK -->
+        <p
+            id="dialogFeedback"
+            role="status"
+            aria-live="polite"
+            style="margin: 15px 0;">
+
+        </p>
+
+
+        <!-- DYNAMIC ADMIN ACTIONS -->
+        <div
+            id="dialogActions"
+            style="
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin: 20px 0;
+            ">
+
+        </div>
+
+
+        <!-- DIALOG CONTROLS -->
+        <div class="confirmation-actions">
+
+            <button
+                type="button"
+                id="confirmationCancel">
+
+                Close
+
+            </button>
+
+            <button
+                type="button"
+                id="confirmationConfirm"
+                hidden>
+
+                Confirm
+
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+</body>
+
+</html>

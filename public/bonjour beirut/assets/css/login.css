@@ -1,0 +1,589 @@
+/* =========================================
+   BONJOUR BEIRUT - PAGE 04 LOGIN
+========================================= */
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8f0e4;
+    color: #25352c;
+}
+
+
+/* =========================================
+   NAVIGATION BAR
+========================================= */
+
+.login-navbar {
+    width: 100%;
+    height: 72px;
+    background-color: #153b2d;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6.8%;
+    border-top: 3px solid #8b5036;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.navbar-brand img {
+    width: 235px;
+    height: 48px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navbar-links a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.navbar-links a:hover {
+    color: #dfc19b;
+}
+
+.navbar-links .login-nav-btn {
+    border: 1px solid #647b6e;
+    border-radius: 5px;
+    padding: 7px 17px;
+}
+
+.navbar-links .login-nav-btn.active {
+    color: #ffffff;
+}
+
+.navbar-links .register-nav-btn {
+    background-color: #a95a32;
+    border: 1px solid #bc754a;
+    border-radius: 5px;
+    padding: 8px 17px;
+}
+
+.navbar-links .register-nav-btn:hover {
+    background-color: #8e4829;
+}
+
+
+/* =========================================
+   MAIN LOGIN LAYOUT
+========================================= */
+
+.login-page {
+    min-height: calc(100vh - 72px);
+    display: grid;
+    grid-template-columns: 44% 56%;
+    background-color: #f8f0e4;
+}
+
+
+/* =========================================
+   LEFT IMAGE
+========================================= */
+
+.login-image {
+    width: 100%;
+    height: 556px;
+    overflow: hidden;
+}
+
+.login-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* =========================================
+   RIGHT LOGIN AREA
+========================================= */
+
+.login-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 8%;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 445px;
+    padding: 23px 22px;
+    background-color: rgba(255, 251, 244, 0.35);
+    border: 1px solid #e2d6c5;
+    border-radius: 11px;
+}
+
+
+/* =========================================
+   LOGIN HEADING
+========================================= */
+
+.login-card h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #70312f;
+    text-align: center;
+    margin-bottom: 11px;
+}
+
+.login-subtitle {
+    text-align: center;
+    font-size: 11px;
+    color: #777168;
+    margin-bottom: 26px;
+}
+
+
+/* =========================================
+   INPUT FIELDS
+========================================= */
+
+.login-field {
+    margin-bottom: 15px;
+}
+
+.login-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #292b25;
+    margin-bottom: 8px;
+}
+
+.input-wrapper {
+    width: 100%;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+
+    border: 1px solid #ded4c6;
+    border-radius: 6px;
+    background-color: #fffaf3;
+
+    padding: 0 10px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.input-wrapper:focus-within {
+    border-color: #a95a32;
+    box-shadow: 0 0 0 2px rgba(169, 90, 50, 0.08);
+}
+
+.input-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 18px;
+    height: 18px;
+
+    color: #657469;
+
+    margin-right: 9px;
+}
+
+.input-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-family: inherit;
+    font-size: 12px;
+    color: #34342f;
+}
+
+.input-wrapper input::placeholder {
+    color: #77736d;
+}
+
+
+/* =========================================
+   PASSWORD VISIBILITY
+========================================= */
+
+.password-wrapper {
+    position: relative;
+    padding-right: 5px;
+}
+
+.password-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+    margin-left: 5px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+
+    color: #657469;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.password-toggle svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+    pointer-events: none;
+}
+
+.password-toggle:hover {
+    background-color: rgba(23, 63, 48, 0.08);
+    color: #173f30;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #527c65;
+    outline-offset: 1px;
+}
+
+.password-toggle:active {
+    background-color: rgba(23, 63, 48, 0.15);
+}
+
+
+/* Hide Microsoft's built-in password reveal icon */
+
+#login-password::-ms-reveal,
+#login-password::-ms-clear {
+    display: none;
+}
+
+
+/* =========================================
+   VALIDATION ERRORS
+========================================= */
+
+.input-wrapper.invalid {
+    border-color: #b43e32;
+    background-color: #fff5f2;
+}
+
+.input-wrapper.invalid:focus-within {
+    border-color: #b43e32;
+    box-shadow: 0 0 0 3px rgba(180, 62, 50, 0.08);
+}
+
+.error-message {
+    display: block;
+    color: #b43e32;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 5px;
+}
+
+.error-message:empty {
+    display: none;
+}
+
+
+/* =========================================
+   REMEMBER ME / FORGOT PASSWORD
+========================================= */
+
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 15px 0 17px;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #33332d;
+    cursor: pointer;
+}
+
+.remember-option input {
+    width: 12px;
+    height: 12px;
+    accent-color: #204532;
+    cursor: pointer;
+}
+
+.remember-option input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.remember-option:has(input:disabled) {
+    color: #8a887f;
+    cursor: not-allowed;
+}
+
+.login-options a {
+    color: #974c39;
+    text-decoration: none;
+    font-size: 11px;
+}
+
+.login-options a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   LOGIN BUTTON
+========================================= */
+
+.login-submit {
+    width: 100%;
+    height: 40px;
+
+    background-color: #1d432f;
+    border: none;
+    border-radius: 6px;
+
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.login-submit:hover {
+    background-color: #153528;
+}
+
+.login-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.login-submit:focus-visible {
+    outline: 2px solid #527c65;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   GENERAL LOGIN MESSAGE
+========================================= */
+
+.login-message {
+    color: #a43e32;
+    background-color: #faeae5;
+
+    border: 1px solid #ebcfc6;
+    border-radius: 6px;
+
+    padding: 10px 12px;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    margin-bottom: 12px;
+}
+
+.login-message:empty {
+    display: none;
+}
+
+.login-message.success {
+    color: #285d39;
+    background-color: #e9f3e9;
+    border-color: #c8dfca;
+}
+
+
+/* =========================================
+   REGISTER LINK
+========================================= */
+
+.register-prompt {
+    text-align: center;
+    margin-top: 19px;
+}
+
+.register-prompt p {
+    font-size: 12px;
+    color: #33332e;
+}
+
+.register-prompt a {
+    color: #974c39;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.register-prompt a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 850px) {
+
+    .login-navbar {
+        padding: 0 4%;
+    }
+
+    .navbar-brand img {
+        width: 185px;
+    }
+
+    .navbar-links {
+        gap: 14px;
+    }
+
+    .login-page {
+        grid-template-columns: 40% 60%;
+    }
+
+    .login-content {
+        padding: 25px 5%;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .login-navbar {
+        height: auto;
+        min-height: 70px;
+        padding: 12px 4%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .navbar-brand img {
+        width: 170px;
+    }
+
+    .navbar-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .navbar-links a {
+        font-size: 10px;
+    }
+
+    .login-page {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .login-image {
+        height: 260px;
+    }
+
+    .login-content {
+        padding: 30px 18px;
+    }
+
+    .login-card {
+        max-width: 100%;
+    }
+
+    .input-wrapper {
+        height: 45px;
+    }
+
+    .input-wrapper input {
+        font-size: 16px;
+    }
+
+    .password-toggle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .login-submit {
+        height: 44px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .login-card {
+        padding: 20px 15px;
+    }
+
+    .login-card h1 {
+        font-size: 27px;
+    }
+
+    .login-options {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .password-toggle,
+    .input-wrapper,
+    .login-submit,
+    .navbar-links a {
+        transition: none;
+    }
+
+}

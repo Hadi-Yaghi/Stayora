@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | Bonjour Beirut</title>
+
+    <link rel="stylesheet" href="assets/css/customer.css">
+    <link rel="stylesheet" href="assets/css/register.css">
+
+    <script type="module" src="assets/js/register.js"></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="register-navbar">
+
+        <a href="index.html" class="navbar-brand">
+            <img src="assets/logo/logo-light.svg"
+                 alt="Bonjour Beirut Logo">
+        </a>
+
+        <nav class="navbar-links">
+            <a href="index.html">Home</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="account.html">My Account</a>
+            <a href="login.html" class="login-nav-btn">Login</a>
+
+            <a href="register.html" class="register-nav-btn active">
+                Register
+            </a>
+        </nav>
+
+    </header>
+
+
+    <!-- REGISTRATION PAGE -->
+    <main class="register-page">
+
+        <!-- LEFT IMAGE -->
+        <section class="register-image">
+
+            <img
+                src="assets/images/register.jpg"
+                alt="Beautiful Beirut balcony with flowers and sea view"
+            >
+
+        </section>
+
+
+        <!-- RIGHT FORM SECTION -->
+        <section class="register-content">
+
+            <div class="register-container">
+
+                <!-- HEADING -->
+                <div class="register-heading">
+
+                    <h1>Create an Account</h1>
+
+                    <p>
+                        Join Bonjour Beirut and enjoy a seamless stay
+                        <br>
+                        in the heart of Beirut.
+                    </p>
+
+                </div>
+
+
+                <!-- REGISTRATION FORM -->
+                <form id="register-form" novalidate>
+
+                    <!-- FULL NAME -->
+                    <div class="register-field full-width">
+
+                        <label for="full-name">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="full-name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            minlength="2"
+                            maxlength="100"
+                            required
+                        >
+
+                        <small class="error-message"
+                               id="name-error"></small>
+
+                    </div>
+
+
+                    <!-- EMAIL AND PHONE -->
+                    <div class="form-row">
+
+                        <div class="register-field">
+
+                            <label for="register-email">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="register-email"
+                                name="email"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                                maxlength="255"
+                                required
+                            >
+
+                            <small class="error-message"
+                                   id="email-error"></small>
+
+                        </div>
+
+
+                        <div class="register-field">
+
+                            <label for="phone-number">
+                                Phone Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone-number"
+                                name="phone"
+                                placeholder="+961 | Enter phone number"
+                                autocomplete="tel"
+                                maxlength="25"
+                                required
+                            >
+
+                            <small class="error-message"
+                                   id="phone-error"></small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD AND CONFIRM PASSWORD -->
+                    <div class="form-row password-row">
+
+                        <div class="register-field">
+
+                            <label for="register-password">
+                                Password
+                            </label>
+
+                            <div class="password-control">
+                                <input
+                                    type="password"
+                                    id="register-password"
+                                    name="password"
+                                    placeholder="Create a password"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    maxlength="72"
+                                    aria-describedby="password-error password-requirements"
+                                    required
+                                >
+                                <button type="button"
+                                        class="password-toggle"
+                                        data-password-target="register-password"
+                                        aria-controls="register-password"
+                                        aria-label="Show password"
+                                        aria-pressed="false">
+                                </button>
+                            </div>
+
+                            <small class="error-message"
+                                   id="password-error" aria-live="polite"></small>
+
+                        </div>
+
+
+                        <div class="register-field">
+
+                            <label for="confirm-password">
+                                Confirm Password
+                            </label>
+
+                            <div class="password-control">
+                                <input
+                                    type="password"
+                                    id="confirm-password"
+                                    name="password_confirmation"
+                                    placeholder="Confirm your password"
+                                    autocomplete="new-password"
+                                    maxlength="72"
+                                    aria-describedby="confirm-error"
+                                    required
+                                >
+                                <button type="button"
+                                        class="password-toggle"
+                                        data-password-target="confirm-password"
+                                        aria-controls="confirm-password"
+                                        aria-label="Show password"
+                                        aria-pressed="false">
+                                </button>
+                            </div>
+
+                            <small class="error-message"
+                                   id="confirm-error" aria-live="polite"></small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LIVE PASSWORD REQUIREMENTS -->
+                    <div id="password-requirements" class="password-requirements">
+                        <p>Password requirements</p>
+                        <ul>
+                            <li data-rule="length"><span aria-hidden="true">○</span> At least 8 characters</li>
+                            <li data-rule="number"><span aria-hidden="true">○</span> At least one number</li>
+                            <li data-rule="symbol"><span aria-hidden="true">○</span> At least one special character</li>
+                        </ul>
+                    </div>
+
+                    <!-- TERMS AND CONDITIONS -->
+                    <div class="terms-section">
+
+                        <label class="terms-label">
+
+                            <input
+                                type="checkbox"
+                                id="terms-checkbox"
+                                name="terms"
+                                required
+                            >
+
+                            <span>
+                                I agree to the
+
+                                <a href="#" id="terms-link">
+                                    Terms of Service
+                                </a>
+
+                                and
+
+                                <a href="#" id="privacy-link">
+                                    Privacy Policy
+                                </a>.
+                            </span>
+
+                        </label>
+
+                        <small class="error-message"
+                               id="terms-error"></small>
+
+                    </div>
+
+
+                    <!-- GENERAL MESSAGE -->
+                    <p
+                        id="register-message"
+                        class="register-message"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+
+
+                    <!-- REGISTER BUTTON -->
+                    <button
+                        type="submit"
+                        class="register-submit"
+                        id="register-submit">
+
+                        Register
+
+                    </button>
+
+                </form>
+
+
+                <!-- EMAIL VERIFICATION FORM -->
+                <form
+                    id="verification-form"
+                    style="display: none;"
+                    novalidate>
+
+                    <!-- CUSTOMER EMAIL -->
+                    <div class="register-field full-width">
+
+                        <span>Email Address</span>
+
+                        <p id="verification-email"></p>
+
+                    </div>
+
+
+                    <!-- VERIFICATION CODE -->
+                    <div class="register-field full-width">
+
+                        <label id="verification-code-label" for="verification-code-1">
+                            Verification Code
+                        </label>
+
+                        <div class="verification-code-boxes"
+                             role="group"
+                             aria-labelledby="verification-code-label"
+                             aria-describedby="code-error">
+                            <input type="text" id="verification-code-1"
+                                   class="code-digit"
+                                   inputmode="numeric"
+                                   autocomplete="one-time-code"
+                                   maxlength="6"
+                                   pattern="[0-9]"
+                                   aria-label="Digit 1 of 6"
+                                   aria-describedby="code-error"
+                                   required>
+                            <input type="text" id="verification-code-2"
+                                   class="code-digit"
+                                   inputmode="numeric"
+                                   autocomplete="off"
+                                   maxlength="6"
+                                   pattern="[0-9]"
+                                   aria-label="Digit 2 of 6"
+                                   aria-describedby="code-error"
+                                   required>
+                            <input type="text" id="verification-code-3"
+                                   class="code-digit"
+                                   inputmode="numeric"
+                                   autocomplete="off"
+                                   maxlength="6"
+                                   pattern="[0-9]"
+                                   aria-label="Digit 3 of 6"
+                                   aria-describedby="code-error"
+                                   required>
+                            <input type="text" id="verification-code-4"
+                                   class="code-digit"
+                                   inputmode="numeric"
+                                   autocomplete="off"
+                                   maxlength="6"
+                                   pattern="[0-9]"
+                                   aria-label="Digit 4 of 6"
+                                   aria-describedby="code-error"
+                                   required>
+                            <input type="text" id="verification-code-5"
+                                   class="code-digit"
+                                   inputmode="numeric"
+                                   autocomplete="off"
+                                   maxlength="6"
+                                   pattern="[0-9]"
+                                   aria-label="Digit 5 of 6"
+                                   aria-describedby="code-error"
+                                   required>
+                            <input type="text" id="verification-code-6"
+                                   class="code-digit"
+                                   inputmode="numeric"
+                                   autocomplete="off"
+                                   maxlength="6"
+                                   pattern="[0-9]"
+                                   aria-label="Digit 6 of 6"
+                                   aria-describedby="code-error"
+                                   required>
+                        </div>
+
+                        <small class="error-message"
+                               id="code-error" aria-live="polite"></small>
+
+                    </div>
+
+
+                    <!-- EXPIRATION COUNTDOWN -->
+                    <p
+                        id="verification-countdown"
+                        class="register-message">
+                    </p>
+
+
+                    <!-- VERIFICATION MESSAGE -->
+                    <p
+                        id="verification-message"
+                        class="register-message"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+
+
+                    <!-- VERIFY BUTTON -->
+                    <button
+                        type="submit"
+                        class="register-submit"
+                        id="verify-submit">
+
+                        Verify Email
+
+                    </button>
+
+
+                    <!-- RESEND BUTTON -->
+                    <button
+                        type="button"
+                        class="register-submit"
+                        id="resend-code"
+                        style="margin-top: 12px;">
+
+                        Resend Code
+
+                    </button>
+
+                </form>
+
+
+                <!-- LOGIN LINK -->
+                <div class="login-prompt">
+
+                    <p>
+                        Already have an account?
+
+                        <a href="login.html">
+                            Log In
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

@@ -35,13 +35,16 @@ class RegisterRequest extends FormRequest
             ],
 
             'password' => [
-                'required',
-                'string',
-                'min:8',
-                'max:72',
-                'confirmed'
-            ]
+            'required',
+            'string',
+            'min:8',
+            'max:72',
+            'regex:/\A(?=.*[0-9])(?=.*[\p{P}\p{S}]).{8,}\z/u',
+            'confirmed'
+]
 
         ];
-    }
+
 }
+    }
+

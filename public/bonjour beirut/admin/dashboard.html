@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Bonjour Beirut Admin</title>
+
+    <link rel="stylesheet" href="../assets/css/admin.css">
+
+    <script type="module"
+            src="../assets/js/dashboard.js"></script>
+
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="../assets/logo/logo-light.svg"
+                    alt="Bonjour Beirut"
+                >
+
+                <p>Admin Panel</p>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html"
+                   class="nav-link active">
+
+                    <span class="nav-icon">▦</span>
+
+                    Dashboard
+
+                </a>
+
+                <a href="rooms.html"
+                   class="nav-link">
+
+                    <span class="nav-icon">▤</span>
+
+                    Rooms
+
+                </a>
+
+                <a href="reservation-management.html"
+                   class="nav-link">
+
+                    <span class="nav-icon">▣</span>
+
+                    Reservations
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a href="../login.html"
+                   class="logout-link">
+
+                    <span>↪</span>
+
+                    Logout
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main"
+              style="visibility: hidden;">
+
+            <!-- HEADER -->
+            <header class="dashboard-header">
+
+                <div>
+
+                    <h1>Dashboard</h1>
+
+                    <p id="welcome-message">
+                        Welcome back.
+                    </p>
+
+                </div>
+
+                <div class="date-badge">
+
+                    <span>▣</span>
+
+                    <span id="dashboard-date">—</span>
+
+                </div>
+
+            </header>
+
+
+            <!-- GENERAL MESSAGE -->
+            <p id="dashboard-message"
+               role="status"
+               aria-live="polite"></p>
+
+
+            <!-- PRIMARY STATISTICS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">▤</span>
+
+                    <h2 id="total-rooms">—</h2>
+
+                    <p>Total Rooms</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">▣</span>
+
+                    <h2 id="active-reservations">—</h2>
+
+                    <p>Active Reservations</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">♙</span>
+
+                    <h2 id="total-customers">—</h2>
+
+                    <p>Total Customers</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">$</span>
+
+                    <h2 id="total-revenue">—</h2>
+
+                    <p>Total Revenue</p>
+
+                </article>
+
+            </section>
+
+
+            <!-- ROOM STATISTICS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">▤</span>
+
+                    <h2 id="available-rooms">—</h2>
+
+                    <p>Available Rooms Today</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">▣</span>
+
+                    <h2 id="occupied-rooms">—</h2>
+
+                    <p>Occupied Rooms Today</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">%</span>
+
+                    <h2 id="occupancy-rate">—</h2>
+
+                    <p>Occupancy Rate</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">◷</span>
+
+                    <h2 id="pending-reservations">—</h2>
+
+                    <p>Pending Reservations</p>
+
+                </article>
+
+            </section>
+
+
+            <!-- ADDITIONAL STATISTICS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">$</span>
+
+                    <h2 id="monthly-revenue">—</h2>
+
+                    <p>Monthly Revenue</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">$</span>
+
+                    <h2 id="outstanding-amount">—</h2>
+
+                    <p>Outstanding Amount</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">▣</span>
+
+                    <h2 id="total-reservations">—</h2>
+
+                    <p>Total Reservations</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">◷</span>
+
+                    <h2 id="outstanding-payments">—</h2>
+
+                    <p>Outstanding Payments</p>
+
+                </article>
+
+            </section>
+
+
+            <!-- DASHBOARD CONTENT -->
+            <section class="dashboard-grid">
+
+                <!-- CHART -->
+                <article class="dashboard-card chart-card">
+
+                    <h2 id="chart-title">
+                        Reservations Overview
+                    </h2>
+
+
+                    <!-- CHART CONTROLS -->
+                    <div style="display: flex;
+                                flex-wrap: wrap;
+                                gap: 10px;
+                                margin: 15px 0;">
+
+                        <button
+                            type="button"
+                            id="reservations-chart-button"
+                            aria-pressed="true"
+                            disabled>
+
+                            Reservations
+
+                        </button>
+
+                        <button
+                            type="button"
+                            id="revenue-chart-button"
+                            aria-pressed="false"
+                            disabled>
+
+                            Revenue
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="chart-container"
+                        role="img"
+                        aria-label="Loading dashboard chart">
+
+                        <div class="chart-grid">
+
+                            <div class="chart-bars">
+
+                                <!-- Dynamic chart bars -->
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- RECENT RESERVATIONS -->
+                <article class="dashboard-card reservations-card">
+
+                    <div class="card-heading">
+
+                        <h2>Recent Reservations</h2>
+
+                        <a href="reservation-management.html">
+                            View All
+                        </a>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table class="reservations-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>#</th>
+
+                                    <th>Customer</th>
+
+                                    <th>Room</th>
+
+                                    <th>Check-in</th>
+
+                                    <th>Status</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td colspan="5">
+                                        Loading reservations...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

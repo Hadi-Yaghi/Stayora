@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Room Management | Bonjour Beirut Admin</title>
+
+    <link rel="stylesheet" href="../assets/css/admin.css">
+
+    <script type="module"
+            src="../assets/js/rooms.js"></script>
+
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="../assets/logo/logo-light.svg"
+                    alt="Bonjour Beirut"
+                >
+
+                <p>Admin Panel</p>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html"
+                   class="nav-link">
+
+                    <span class="nav-icon">▦</span>
+
+                    Dashboard
+
+                </a>
+
+                <a href="rooms.html"
+                   class="nav-link active"
+                   aria-current="page">
+
+                    <span class="nav-icon">▤</span>
+
+                    Rooms
+
+                </a>
+
+                <a href="reservation-management.html"
+                   class="nav-link">
+
+                    <span class="nav-icon">▣</span>
+
+                    Reservations
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a href="../login.html"
+                   class="logout-link">
+
+                    <span>↪</span>
+
+                    Logout
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="rooms-main"
+              style="visibility: hidden;">
+
+            <!-- PAGE HEADER -->
+            <header class="rooms-header">
+
+                <div>
+
+                    <h1>Room Management</h1>
+
+                    <p>
+                        Manage hotel rooms, view details
+                        and update room status.
+                    </p>
+
+                </div>
+
+                <a href="room-form.html"
+                   class="add-room-btn">
+
+                    + Add Room
+
+                </a>
+
+            </header>
+
+
+            <!-- SEARCH AND FILTERS -->
+            <section class="rooms-toolbar">
+
+                <!-- SEARCH -->
+                <div class="room-search">
+
+                    <input
+                        type="search"
+                        id="room-search"
+                        placeholder="Search by room number or name..."
+                        aria-label="Search rooms"
+                    >
+
+                    <span>⌕</span>
+
+                </div>
+
+
+                <!-- ROOM TYPE FILTER -->
+                <select
+                    id="room-type-filter"
+                    aria-label="Filter by room type">
+
+                    <option value="all">
+                        All Types
+                    </option>
+
+                    <option value="classic">
+                        Classic Room
+                    </option>
+
+                    <option value="deluxe">
+                        Deluxe Room
+                    </option>
+
+                    <option value="family">
+                        Family Suite
+                    </option>
+
+                    <option value="suite">
+                        Signature Suite
+                    </option>
+
+                </select>
+
+
+                <!-- STATUS FILTER -->
+                <select
+                    id="room-status-filter"
+                    aria-label="Filter by room status">
+
+                    <option value="all">
+                        All Statuses
+                    </option>
+
+                    <option value="1">
+                        Active
+                    </option>
+
+                    <option value="0">
+                        Inactive
+                    </option>
+
+                </select>
+
+
+                <!-- PRICE FILTER -->
+                <div class="room-search">
+
+                    <input
+                        type="number"
+                        id="room-price-filter"
+                        placeholder="Maximum price ($)"
+                        aria-label="Maximum room price"
+                        min="0"
+                        step="0.01"
+                    >
+
+                </div>
+
+            </section>
+
+
+            <!-- GENERAL MESSAGE -->
+            <p
+                id="rooms-message"
+                role="status"
+                aria-live="polite"
+                style="margin: 15px 0;">
+            </p>
+
+
+            <!-- ROOMS TABLE -->
+            <section class="rooms-table-section">
+
+                <div class="rooms-table-wrapper">
+
+                    <table class="rooms-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Room No.</th>
+
+                                <th>Room Name</th>
+
+                                <th>Capacity</th>
+
+                                <th>Price / Night</th>
+
+                                <th>Status</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="rooms-table-body">
+
+                            <tr>
+
+                                <td colspan="6">
+
+                                    Loading rooms...
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- PAGINATION -->
+            <footer class="rooms-footer">
+
+                <p id="rooms-count">
+
+                    Loading rooms...
+
+                </p>
+
+                <div
+                    class="rooms-pagination"
+                    aria-label="Room pages">
+
+                    <button
+                        type="button"
+                        class="page-btn"
+                        id="previous-page"
+                        aria-label="Previous page"
+                        disabled>
+
+                        ‹
+
+                    </button>
+
+
+                    <!-- Page buttons generated by rooms.js -->
+
+
+                    <button
+                        type="button"
+                        class="page-btn"
+                        id="next-page"
+                        aria-label="Next page"
+                        disabled>
+
+                        ›
+
+                    </button>
+
+                </div>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- ROOM DETAILS DIALOG -->
+    <dialog
+        id="room-dialog"
+        aria-labelledby="dialog-title"
+        style="
+            width: min(520px, 90vw);
+            max-height: 85vh;
+            overflow-y: auto;
+            border: none;
+            border-radius: 12px;
+            padding: 25px;
+            margin: auto;
+        ">
+
+        <div style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        ">
+
+            <h2 id="dialog-title">
+
+                Room Details
+
+            </h2>
+
+            <button
+                type="button"
+                id="close-room-dialog"
+                class="room-action"
+                aria-label="Close room details">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <!-- DYNAMIC ROOM DETAILS -->
+        <div
+            id="dialog-content"
+            style="line-height: 1.8;">
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>
